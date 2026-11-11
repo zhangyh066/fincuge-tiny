@@ -35,6 +35,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
 from prompt_util import build_user_text      # 提示词唯一真源
+from restricted_softmax import score_label_choices
 from train_sft import extract_entity, entity_match   # 判定唯一真源
 
 BASE = os.environ.get("QWEN_MODEL") or ("D:/ai/models/Qwen3-0.6B" if os.path.isdir("D:/ai/models/Qwen3-0.6B") else "Qwen/Qwen3-0.6B")
@@ -119,12 +120,12 @@ SKILLS = {
     },
     "newscat": {
         "adapter": "weights/newscat",
-        "mode": "generate",
-        "max_new": 16,
+        "mode": "restricted",
+        "max_new": 16,  # 保留给生成式对照实验
         "instruction": "针对以下新闻进行分类，类别包括：公司、新冠、经济、行业、大盘、政策、其它。请直接回答类别名称。",
-        # 实测（884 条）：≥0.95 覆盖 79.3%、该档 95.4%；≥0.99 覆盖 47.4%、98.6%。
-        # 置信度整体偏高，没有低置信带（<0.6 的样本为 0），所以不设拒答线。
-        "hi": 0.95, "lo": 0.50, "calibrated": True,
+        # 全量 884 条：准确率 89.7%、平均 580ms；≥0.96 覆盖 35.4%、该档准确率 99.0%。
+        # <0.50 的 58 条准确率 67.2%，不设低置信硬拒答线；换模型/数据后需重新标定。
+        "hi": 0.96, "lo": 0.0, "calibrated": True,
     },
     "entity": {
         "adapter": "weights/entity",
@@ -238,6 +239,15 @@ class Harness:
         if total <= 0:
             return "中性", 1 / 3, {}
         probs = {"积极": p_pos / total, "消极": p_neg / total, "中性": p_neu / total}
+        pred = max(probs, key=probs.get)
+        return pred, probs[pred], probs
+
+    def _newscat(self, row):
+        """七个完整标签共用一次批量前向，不再逐 token 生成后解析。"""
+        ids = self._encode(row)
+        probs = score_label_choices(
+            self.model, self.tok, ids[0], NEWS_LABELS, prefix="以上新闻类别是"
+        )
         pred = max(probs, key=probs.get)
         return pred, probs[pred], probs
 
@@ -384,7 +394,10 @@ class Harness:
 
         with torch.inference_mode():
             if cfg["mode"] == "restricted":
-                pred, conf, detail = self._emotion(row)
+                if task == "emotion":
+                    pred, conf, detail = self._emotion(row)
+                else:
+                    pred, conf, detail = self._newscat(row)
                 raw = pred
                 confidence_kind = "restricted_softmax"
             else:
@@ -426,7 +439,7 @@ class Harness:
         if not cfg["calibrated"]:
             flags.append("threshold_uncalibrated")
 
-        # 投票一致度尚未独立标定；即使三次一致，最高也只给 hint。
+        # 投票一致度和新概率口径未完成独立标定时，最高只给 hint。
         if not ok:
             decision, decision_reason = "abstain", "validation_failed"
         elif voted:
@@ -434,6 +447,8 @@ class Harness:
                 decision, decision_reason = "hint", "vote_agreement_uncalibrated"
             else:
                 decision, decision_reason = "abstain", "vote_disagreement"
+        elif not cfg["calibrated"]:
+            decision, decision_reason = "hint", "threshold_uncalibrated"
         elif conf >= cfg["hi"]:
             if any(f in self.DOWNGRADE for f in flags):
                 decision, decision_reason = "hint", "downgrade_flags"

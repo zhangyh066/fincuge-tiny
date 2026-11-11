@@ -3,7 +3,7 @@
 
 数据来源（都是逐条落盘的标定缓存）：
     情绪   logs/eval_vb_cache_adapter-emotion-vb.jsonl
-    新闻   logs/harness_calib_newscat.jsonl
+    新闻   logs/eval_newscat_softmax_full.json
     实体   logs/harness_calib_entity.jsonl
 
 选法（先定规则再看数，避免事后挑参数）：
@@ -15,23 +15,25 @@ import os
 
 CACHES = {
     "emotion": "D:/ai/logs/eval_vb_cache_adapter-emotion-vb.jsonl",
-    "newscat": "D:/ai/logs/harness_calib_newscat.jsonl",
+    "newscat": "D:/ai/logs/eval_newscat_softmax_full.json",
     "entity": "D:/ai/logs/harness_calib_entity.jsonl",
 }
 
 
 def load(path):
+    if str(path).endswith(".jsonl"):
+        with open(path, encoding="utf-8") as f:
+            raw = [json.loads(line) for line in f if line.strip()]
+    else:
+        with open(path, encoding="utf-8") as f:
+            payload = json.load(f)
+        raw = payload.get("results", []) if isinstance(payload, dict) else payload
+
     rows = []
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            r = json.loads(line)
-            if "ok" not in r:
-                r["ok"] = (r["pred"] == r["gold"])
-            if r.get("gold") is None:
-                continue
+    for r in raw:
+        if "ok" not in r:
+            r["ok"] = (r["pred"] == r["gold"])
+        if r.get("gold") is not None:
             rows.append(r)
     return rows
 

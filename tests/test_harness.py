@@ -3,13 +3,14 @@ import os
 import sys
 import types
 import unittest
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import torch
 
-from harness import Harness
+from harness import Harness, SKILLS
 
 
 class FakeTokenizer:
@@ -78,6 +79,27 @@ class HarnessAnswerTest(unittest.TestCase):
         self.assertEqual(res["answer"], "消极")
         self.assertEqual(self.h.last_row["input"], body)
         self.assertEqual(self.h.last_row["instruction"], "判断以下句子的情感属性。")
+
+    def test_newscat_restricted_skips_generation_and_caps_decision(self):
+        def newscat(h, row):
+            probs = {label: 0.001 for label in ("公司", "新冠", "经济", "行业", "大盘", "其它")}
+            probs["政策"] = 0.994
+            return "政策", 0.994, probs
+        self.h._newscat = types.MethodType(newscat, self.h)
+
+        def unexpected_generate(h, row, max_new):
+            raise AssertionError("受限新闻模式不应调用生成式推理")
+        self.h._generate = types.MethodType(unexpected_generate, self.h)
+
+        with patch.dict(SKILLS["newscat"], {"calibrated": False}):
+            res = self.h.answer("央行发布新的流动性政策", task_hint="newscat")
+        self.assertEqual(res["answer"], "政策")
+        self.assertEqual(res["generation_count"], 0)
+        self.assertEqual(res["confidence_kind"], "restricted_softmax")
+        self.assertEqual(res["decision"], "hint")
+        self.assertEqual(res["decision_reason"], "threshold_uncalibrated")
+        self.assertIn("threshold_uncalibrated", res["flags"])
+        self.assertEqual(res["probs"]["政策"], 0.994)
 
     def test_bare_document_returns_need_task(self):
         res = self.h.answer("这家公司业绩暴雷，股价要崩")

@@ -90,6 +90,8 @@
 
 新闻分类的准确率是零样本基座的 3.4 倍。三项指标的口径与公开论文不同（数据版本、训练方式都不一样），所以没有跟论文数字横比。
 
+**2026-11-11 新闻推理优化**：七分类已从逐 token 生成改为带固定训练答案前缀的受限 Softmax，一次前向返回七类概率，`generation_count=0`。全量 884 条准确率仍为 **89.7%**，平均 **580ms**、P50 **518ms**、P95 **991ms**；按既定标定规则取 `conf≥0.96`，覆盖 **35.4%**、该档准确率 **99.0%**。`conf<0.50` 的 58 条准确率为 **67.2%**，因此不设低置信硬拒答线。旧生成式脚本保留用于对照，新结果单独写入 `logs/eval_newscat_softmax_full.json`（运行后生成）。
+
 <a id="s5"></a>
 
 ## 实现思路
@@ -224,6 +226,7 @@
 
 ## 更新
 
+- **2026-11-11** 新闻七分类接入带训练前缀的受限 Softmax，支持单 token 一次前向与多 token 批量回退；全量 884 条准确率 89.7%、平均 580ms，重新标定高置信阈值并保留未标定降级逻辑。新增独立评估脚本和测试，当前 pytest 为 26 passed、5 subtests passed，真实 Harness 调用验证通过。
 - **2026-11-05** 新增 CSV/XLSX 批量任务：流式处理、后台进度、取消与断点续跑，结果固定保存到 `batch_results/` 并支持下载和打开所在文件夹；输出三列与单条判定语义一致。完善实体缺参及“无”事件处理，补齐投票成本、置信度类型和请求版本追踪。新增 21 条单元测试，并完成真实三任务上传/下载验证。
 - **2026-10-29** 三个任务跑完；补上 agent harness（路由 + 校验 + 拒答）。主体抽取 1,464 条测试里没有一次编造公司名。
 - **2026-10-28** 情绪用 16,157 条全量重训，原答案句式版 75.2%；把答案压成只有标签词的 Verbalizer 版 76.3%，随仓库发布的是后者。
@@ -264,6 +267,19 @@ h.answer("这家公司业绩暴雷，投资者情绪一片悲观")
 
 ```
 pip install -r requirements.txt
+```
+
+开发与回归测试额外安装 `requirements-dev.txt`，然后运行：
+
+```
+pip install -r requirements-dev.txt
+python -m pytest tests/ -q
+```
+
+新闻受限 Softmax 的全量评估单独运行（`--limit 8` 可先 smoke，空 `--adapter` 可测零样本基座）：
+
+```
+python eval_newscat_softmax.py --output logs/eval_newscat_softmax_full.json
 ```
 
 torch 要按本机 CUDA 版本装，例如 `pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118`。
@@ -469,13 +485,15 @@ WebUI 的“批量任务”标签页支持选择文件并上传执行。输入�
 ├── train_sft.py         # 训练：LoRA + 只对答案算 loss + 梯度累积 / 检查点
 ├── prompt_util.py       # 提示词拼装的唯一真源
 ├── eval_verbalizer.py   # 情绪评估：受限 softmax
-├── eval_multi.py        # 新闻评估：生成式 + 标签别名解析
+├── eval_multi.py        # 新闻生成式对照评估：生成 + 标签别名解析
+├── restricted_softmax.py # 单 token 一次前向 / 多 token 批量标签概率
+├── eval_newscat_softmax.py # 新闻受限 Softmax 独立全量评估
 ├── eval_entity.py       # 主体抽取评估：抽实体 + 严格 / 宽松匹配 + F1 + 幻觉率
 ├── harness.py           # Agent 外壳：路由 + 校验 + 三档判定 + 日志
 ├── calibrate.py         # 阈值标定：覆盖率-准确率曲线
 ├── batch_io.py           # 批量 CSV/XLSX 流式读取与三列导出
 ├── batch_runner.py       # 后台队列、断点、取消续跑与结果保存
-├── tests/               # 21 条单元测试 + 24 条路由回归（不加载模型）
+├── tests/               # 26 项单元测试 + 5 个子测试（不加载模型）
 ├── data/fincuge/        # 三个任务的数据（约 15MB）
 └── assets/results.svg   # 结果图
 ```
@@ -494,7 +512,7 @@ WebUI 的“批量任务”标签页支持选择文件并上传执行。输入�
 
 - [x] 三个 adapter 打包成 [Release v0.1.0](https://github.com/zhangyh066/fincuge-tiny/releases/tag/v0.1.0) 附件（58MB），下载即用
 - [x] 实体任务自一致性投票（阈值 0.88，200 条实测 +2.0pp）
-- [ ] 新闻任务改受限 softmax：只读 7 个标签 token 的概率，比生成式快，且能直接得到置信度
+- [x] 新闻任务改受限 softmax：固定训练答案前缀，一次前向返回七类概率；全量准确率 89.7%、平均 580ms，已完成阈值标定
 - [x] harness 的阈值在回归集上标定（情绪 2,020 / 新闻 884 / 主体 1,464 条）
 - [x] CSV/XLSX 批量任务：流式处理、断点续跑、取消、下载与固定结果目录
 - [ ] 分类微批推理：在不改变单条结果的前提下提高批量吞吐
