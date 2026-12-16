@@ -16,6 +16,8 @@ import json
 import os
 import random
 import sys
+
+from runtime_config import ROOT
 import time
 from collections import Counter
 
@@ -25,8 +27,8 @@ import torch
 from harness import Harness, SKILLS, gold_of
 from train_sft import extract_entity, entity_match
 
-EVAL = "D:/ai/data/fincuge/entity_eval.json"
-CACHE = "D:/ai/logs/exp_selfconsistency.jsonl"
+EVAL = f"{ROOT}/data/fincuge/entity_eval.json"
+CACHE = f"{ROOT}/logs/exp_selfconsistency.jsonl"
 N = 200
 K = 3
 TEMP = 0.7
@@ -57,9 +59,9 @@ class _Tee:
 
 
 def main():
-    os.makedirs("D:/ai/logs", exist_ok=True)
+    os.makedirs(f"{ROOT}/logs", exist_ok=True)
     try:
-        _log = open("D:/ai/logs/exp_sc_run.log", "a", encoding="utf-8")
+        _log = open(f"{ROOT}/logs/exp_sc_run.log", "a", encoding="utf-8")
         sys.stdout = _Tee(sys.__stdout__, _log)
     except Exception as e:
         print(f"[提示] 日志文件写不了（{e}），只输出到控制台")

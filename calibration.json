@@ -1,0 +1,86 @@
+{
+  "protocol": "decontaminated_v1",
+  "fit_split": "calibration",
+  "selection": {
+    "auto_min_accuracy": 0.95,
+    "auto_min_coverage": 0.3,
+    "low_max_accuracy": 0.6,
+    "low_min_samples": 20,
+    "high_objective": "满足准确率约束后最大化覆盖率（0.01 网格）",
+    "low_objective": "满足低置信准确率约束后最大化拒答覆盖，且不高于 θ_hi"
+  },
+  "tasks": {
+    "emotion": {
+      "hi": 0.85,
+      "lo": 0.75,
+      "calibrated": true,
+      "adapter_version": "1f6a1525a00401a0",
+      "calibration_n": 456,
+      "calibration_accuracy": 0.8157894736842105,
+      "calibration_fit": {
+        "high": {
+          "threshold": 0.85,
+          "n": 240,
+          "coverage": 0.5263157894736842,
+          "accuracy": 0.9541666666666667
+        },
+        "low": {
+          "threshold": 0.75,
+          "n": 150,
+          "coverage": 0.32894736842105265,
+          "accuracy": 0.6
+        }
+      },
+      "source_records": "logs/eval_emotion_calibration.json",
+      "source_sha256": "2d8ab2474fd12529c229e67410daeab7281ae5cde5306047671dc64dc5356d6f"
+    },
+    "newscat": {
+      "hi": 0.68,
+      "lo": 0.46,
+      "calibrated": true,
+      "adapter_version": "f14e58388914a5aa",
+      "calibration_n": 438,
+      "calibration_accuracy": 0.906392694063927,
+      "calibration_fit": {
+        "high": {
+          "threshold": 0.68,
+          "n": 358,
+          "coverage": 0.817351598173516,
+          "accuracy": 0.9553072625698324
+        },
+        "low": {
+          "threshold": 0.46,
+          "n": 22,
+          "coverage": 0.0502283105022831,
+          "accuracy": 0.5909090909090909
+        }
+      },
+      "source_records": "logs/eval_newscat_calibration.json",
+      "source_sha256": "f41d9b60655ef2c3a13b30128bd57a58009eccd7d1993d0ece64a7109d879f65"
+    },
+    "entity": {
+      "hi": 0.87,
+      "lo": 0.85,
+      "calibrated": true,
+      "adapter_version": "fa880a42f284e10a",
+      "calibration_n": 612,
+      "calibration_accuracy": 0.9068627450980392,
+      "calibration_fit": {
+        "high": {
+          "threshold": 0.87,
+          "n": 479,
+          "coverage": 0.7826797385620915,
+          "accuracy": 0.954070981210856
+        },
+        "low": {
+          "threshold": 0.85,
+          "n": 52,
+          "coverage": 0.08496732026143791,
+          "accuracy": 0.5384615384615384
+        }
+      },
+      "source_records": "logs/eval_entity_calibration.json",
+      "source_sha256": "f20f39980ca99cc5e376feb2a6e2ba926052cb053013f9688121b18f6b4fa364"
+    }
+  }
+}

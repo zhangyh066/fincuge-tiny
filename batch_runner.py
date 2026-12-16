@@ -28,8 +28,6 @@ def map_result(res):
     status = res.get("status", "completed")
     answer = str(res.get("answer", ""))
     flags = set(res.get("flags") or [])
-    if status == "no_event":
-        return "无", "无适用事件"
     if status in {"need_input", "need_task"}:
         return answer, "需要补充"
     if status == "completed":

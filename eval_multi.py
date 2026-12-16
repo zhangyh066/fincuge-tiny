@@ -25,13 +25,15 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from prompt_util import build_user_text   # 提示词唯一真源，和训练共用
+from prompt_util import build_user_text
+from eval_protocol import evaluation_file
+from runtime_config import DEFAULT_MODEL, model_dtype, project_path, resolve_device, resolve_path
 
-BASE = os.environ.get("QWEN_MODEL") or ("D:/ai/models/Qwen3-0.6B" if os.path.isdir("D:/ai/models/Qwen3-0.6B") else "Qwen/Qwen3-0.6B")
+BASE = DEFAULT_MODEL
 
 TASKS = {
     "emotion": {
-        "eval": "D:/ai/data/fincuge/emotion_eval.json",
+        "eval": evaluation_file("emotion", "test"),
         "labels": ["积极", "消极", "中性"],
         "alias": {
             "积极": ["积极", "正面", "乐观", "正向", "看多"],
@@ -41,7 +43,7 @@ TASKS = {
         "gold_from": "output",
     },
     "newscat7": {
-        "eval": "D:/ai/data/fincuge/newscat7_eval.json",
+        "eval": evaluation_file("newscat", "test"),
         "labels": ["公司", "新冠", "经济", "行业", "大盘", "政策", "其它"],
         "alias": {
             "公司": ["公司", "个股", "组织"],
@@ -72,12 +74,13 @@ def parse_label(text, alias):
     return hits[0][2]
 
 
-def load_model(adapter=None):
+def load_model(adapter=None, device="auto"):
+    device = resolve_device(device)
     tok = AutoTokenizer.from_pretrained(BASE, trust_remote_code=True)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     m = AutoModelForCausalLM.from_pretrained(
-        BASE, dtype=torch.float16, device_map={"": "cuda:0"}, trust_remote_code=True
+        BASE, dtype=model_dtype(device), device_map={"": device}, trust_remote_code=True
     )
     if adapter:
         m = PeftModel.from_pretrained(m, adapter)
@@ -99,7 +102,7 @@ def run_eval(model, tok, samples, alias, tag):
                 kw["enable_thinking"] = False
             enc = tok.apply_chat_template(msgs, **kw)
             ids = enc["input_ids"] if hasattr(enc, "keys") else enc
-            ids = ids.cuda()
+            ids = ids.to(next(model.parameters()).device)
             out = model.generate(ids, max_new_tokens=16, do_sample=False,
                                  pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
             raw = tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True).strip()
@@ -144,12 +147,14 @@ def main():
     ap.add_argument("--adapter", default=None)
     # 断电/赶时间时用 --limit 抽样评估，默认 0 = 全量
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--eval-file", default=None)
     args = ap.parse_args()
 
     cfg = TASKS[args.task]
     alias = cfg["alias"]
     labels = cfg["labels"]
-    raw = json.load(open(cfg["eval"], encoding="utf-8"))
+    raw = json.load(open(resolve_path(args.eval_file or cfg["eval"]), encoding="utf-8"))
 
     samples = []
     for r in raw:
@@ -171,17 +176,18 @@ def main():
     print(f"  全猜「{maj}」的基线 = {cnt/len(samples):.1%}\n")
 
     print("加载基座…")
-    m, tok = load_model()
+    m, tok = load_model(device=args.device)
     pb = run_eval(m, tok, samples, alias, "基座")
     acc_b, f1_b = report("基座", samples, pb, labels)
     del m
-    torch.cuda.empty_cache()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     if not args.adapter:
         return
 
     print(f"\n加载 adapter {args.adapter} …")
-    m, tok = load_model(args.adapter)
+    m, tok = load_model(args.adapter, device=args.device)
     pf = run_eval(m, tok, samples, alias, "微调后")
     acc_f, f1_f = report("微调后", samples, pf, labels)
 
@@ -191,7 +197,8 @@ def main():
         print(f"  {lab} F1  {f1_b[lab]:.2f} → {f1_f[lab]:.2f}  ({f1_f[lab]-f1_b[lab]:+.2f})")
     print("=" * 60)
 
-    out = f"D:/ai/logs/eval_{args.task}_compare.json"
+    out = project_path("logs", f"eval_{args.task}_compare.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump({
         "n": len(samples), "base": {"acc": acc_b, "f1": f1_b}, "ft": {"acc": acc_f, "f1": f1_f},
         "samples": [{"input": s["input"], "gold": s["gold"], "base": a["pred"], "ft": b["pred"]}

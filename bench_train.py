@@ -6,6 +6,8 @@
 """
 
 import sys
+
+from runtime_config import ROOT, DEFAULT_MODEL
 sys.stdout.reconfigure(encoding="utf-8")
 
 import time
@@ -13,7 +15,7 @@ import torch
 
 import train_sft as T
 
-DATA = "D:/ai/data/fincuge/emotion_train.json"
+DATA = f"{ROOT}/data/fincuge/emotion_train.json"
 
 
 def bench(bs, seq_len, use_ckpt, steps=6, lr=2e-4):
@@ -21,7 +23,7 @@ def bench(bs, seq_len, use_ckpt, steps=6, lr=2e-4):
     torch.cuda.reset_peak_memory_stats()
     tag = f"batch={bs} seq={seq_len} 检查点={'开' if use_ckpt else '关'}"
     try:
-        model, tok = T.load_model("D:/ai/models/Qwen3-0.6B", "all", 8)
+        model, tok = T.load_model(DEFAULT_MODEL, "all", 8)
         if not use_ckpt:
             model.gradient_checkpointing_disable()
             # 关掉检查点后，输入不再需要强制 requires_grad，可减少一份显存

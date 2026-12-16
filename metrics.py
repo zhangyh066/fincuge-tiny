@@ -6,34 +6,40 @@
     成熟方案（SLM agent 综述）建议同时看 schema 合法率、cost per successful task、p95 延迟。
 
 数据来源（都是已有缓存，不跑模型）：
-    情绪   logs/eval_vb_cache_adapter-emotion-vb.jsonl
-    新闻   logs/harness_calib_newscat.jsonl
-    实体   logs/harness_calib_entity.jsonl
+    情绪   logs/eval_emotion_test.json
+    新闻   logs/eval_newscat_test.json
+    实体   logs/eval_entity_test.json
     延迟   logs/harness_trace.jsonl（线上真实调用记录，样本少时仅供参考）
 """
 import json
 import os
+
+from runtime_config import ROOT
 import statistics as st
 
 CACHES = {
-    "情绪": "D:/ai/logs/eval_vb_cache_adapter-emotion-vb.jsonl",
-    "新闻": "D:/ai/logs/harness_calib_newscat.jsonl",
-    "实体": "D:/ai/logs/harness_calib_entity.jsonl",
+    "情绪": f"{ROOT}/logs/eval_emotion_test.json",
+    "新闻": f"{ROOT}/logs/eval_newscat_test.json",
+    "实体": f"{ROOT}/logs/eval_entity_test.json",
 }
-TRACE = "D:/ai/logs/harness_trace.jsonl"
+TRACE = f"{ROOT}/logs/harness_trace.jsonl"
 
 
 def load(path):
     rows = []
     if not os.path.exists(path):
         return rows
+    if str(path).endswith(".json"):
+        with open(path, encoding="utf-8") as f:
+            payload = json.load(f)
+        return payload.get("results", []) if isinstance(payload, dict) else payload
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if line:
                 try:
                     rows.append(json.loads(line))
-                except Exception:
+                except json.JSONDecodeError:
                     continue
     return rows
 

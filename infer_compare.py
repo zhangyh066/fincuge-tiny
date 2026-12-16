@@ -16,11 +16,12 @@
     微调后答非所问    -> chat 模板对不上，训练和推理的格式必须完全一致
 
 用法：
-    D:\\ai\\env.bat
-    D:\\ai\\venv\\Scripts\\python.exe D:\\ai\\infer_compare.py
+    python infer_compare.py
 """
 
 import sys
+
+from runtime_config import ROOT, DEFAULT_MODEL
 sys.stdout.reconfigure(encoding="utf-8")   # Windows 控制台默认 GBK，中文会炸
 
 import gc
@@ -29,8 +30,8 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
 # 基座模型和微调产物的位置。换成你自己的路径时，只要改这两行。
-BASE = "D:/ai/models/Qwen3-0.6B"
-ADAPTER = "D:/ai/out/lora-qwen3"
+BASE = DEFAULT_MODEL
+ADAPTER = f"{ROOT}/out/lora-qwen3"
 
 # 测试问题。选开放式、需要组织语言的题 —— 这类题最能看出"说话风格"的变化。
 # 不要用"1+1等于几"这种有唯一答案的题，微调前后都会答对，看不出差别。

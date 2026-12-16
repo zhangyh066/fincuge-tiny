@@ -18,18 +18,20 @@ FINNL 新闻分类数据清洗：15 类 → 7 类
 """
 
 import sys
+
+from runtime_config import ROOT
 sys.stdout.reconfigure(encoding="utf-8")
 
 import json
 import collections
 
 SRC = {
-    "train": "D:/ai/data/fincuge/newscat_train.json",
-    "eval": "D:/ai/data/fincuge/newscat_eval.json",
+    "train": f"{ROOT}/data/fincuge/newscat_train.json",
+    "eval": f"{ROOT}/data/fincuge/newscat_eval.json",
 }
 OUT = {
-    "train": "D:/ai/data/fincuge/newscat7_train.json",
-    "eval": "D:/ai/data/fincuge/newscat7_eval.json",
+    "train": f"{ROOT}/data/fincuge/newscat7_train.json",
+    "eval": f"{ROOT}/data/fincuge/newscat7_eval.json",
 }
 
 KEEP = ["公司", "新冠", "经济", "行业", "大盘", "政策"]

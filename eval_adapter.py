@@ -14,11 +14,12 @@ adapter 评估：在完整 eval 集上对比「基座」与「基座+adapter」
     4. 错误样例（看模型错在哪）
 
 用法：
-    D:\\ai\\env.bat
-    python eval_adapter.py --adapter D:/ai/out/adapter-emotion
+    python eval_adapter.py --adapter weights/emotion
 """
 
 import sys
+
+from runtime_config import ROOT, DEFAULT_MODEL
 import os
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -34,9 +35,9 @@ from peft import PeftModel
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prompt_util import build_user_text   # 提示词唯一真源，和训练共用
 
-BASE = "D:/ai/models/Qwen3-0.6B"
-EVAL_JSON = "D:/ai/data/fincuge/emotion_eval.json"
-OUT_JSON = "D:/ai/logs/eval_emotion_compare.json"
+BASE = DEFAULT_MODEL
+EVAL_JSON = f"{ROOT}/data/fincuge/emotion_eval.json"
+OUT_JSON = f"{ROOT}/logs/eval_emotion_compare.json"
 
 LABELS = ["积极", "消极", "中性"]
 
@@ -138,7 +139,7 @@ def report(name, samples, preds):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--adapter", default="D:/ai/out/adapter-emotion")
+    ap.add_argument("--adapter", default=f"{ROOT}/out/adapter-emotion")
     ap.add_argument("--limit", type=int, default=0, help="0=全部")
     ap.add_argument("--base_only", action="store_true")
     ap.add_argument("--cpu", action="store_true", help="用 CPU 跑，不占显卡（慢很多，但显卡忙的时候能用）")
@@ -207,6 +208,7 @@ def main():
     ok = acc_f >= 0.75 and f1_f["中性"] >= 0.55
     print(f"\n  达标线（总体≥75% 且 中性F1≥0.55）:  {'✅ 通过' if ok else '❌ 未通过'}")
 
+    os.makedirs(os.path.dirname(out_json), exist_ok=True)
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump({
             "n": len(samples),

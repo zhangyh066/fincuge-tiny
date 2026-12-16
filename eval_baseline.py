@@ -13,11 +13,12 @@
     3. 对比"全猜积极"的基线（44.2%），低于这个数说明模型纯属瞎猜
 
 用法：
-    D:\\ai\\env.bat
-    D:\\ai\\venv\\Scripts\\python.exe D:\\ai\\eval_baseline.py
+    python eval_baseline.py
 """
 
 import sys
+
+from runtime_config import ROOT, DEFAULT_MODEL
 sys.stdout.reconfigure(encoding="utf-8")
 
 import os
@@ -33,12 +34,12 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prompt_util import build_user_text   # 提示词唯一真源，和训练共用
 
-MODEL = "D:/ai/models/Qwen3-0.6B"
-EVAL_PARQUET = "D:/ai/data/candidates/fincuge_eval.parquet"
+MODEL = DEFAULT_MODEL
+EVAL_PARQUET = f"{ROOT}/data/candidates/fincuge_eval.parquet"
 TASK = "FINFE"
 PER_CLASS = 100          # 每类抽多少条
 MAX_NEW = 24             # 输出很短，24 个 token 够
-OUT_JSON = "D:/ai/logs/eval_baseline_finfe.json"
+OUT_JSON = f"{ROOT}/logs/eval_baseline_finfe.json"
 
 LABELS = ["积极", "消极", "中性"]
 
@@ -166,6 +167,7 @@ def main():
         print(f"  {lab}: 精确率 {p:.2f}  召回率 {rc:.2f}  F1 {f1:.2f}")
 
     # 保存明细
+    os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump({
             "model": MODEL, "task": TASK, "n": n,

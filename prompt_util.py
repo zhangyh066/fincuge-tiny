@@ -12,6 +12,10 @@
 """
 
 
+PROMPT_VERSION = "build_user_text_v1"
+GENERIC_ENTITY_INSTRUCTION = "分析以下新闻，抽取相关事件的主体信息。"
+
+
 def build_user_text(row):
     """把 alpaca 格式的一条数据，拼成喂给模型的 user 内容。
 

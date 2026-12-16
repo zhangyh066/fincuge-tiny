@@ -22,6 +22,8 @@ token 切分实测（Qwen3-0.6B 词表）：
 """
 
 import sys
+
+from runtime_config import ROOT, DEFAULT_MODEL
 import os
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -37,16 +39,11 @@ from peft import PeftModel
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prompt_util import build_user_text   # 提示词唯一真源，和训练共用
 
-BASE = "D:/ai/models/Qwen3-0.6B"
-ADAPTER = "D:/ai/out/adapter-emotion"
-EVAL_JSON = "D:/ai/data/fincuge/emotion_eval.json"
+BASE = DEFAULT_MODEL
+ADAPTER = f"{ROOT}/out/adapter-emotion"
+EVAL_JSON = f"{ROOT}/data/fincuge/emotion_eval.json"
 
-# 三个类别的首 token id（实测得来，不是猜的）
-LABEL_TOKENS = {
-    "积极": 99666,
-    "消极": 114217,
-    "中性": 15946,      # 只是"中"，不含"性"
-}
+# 本实验只比较首 token；完整“中性”概率由 eval_verbalizer.py 计算。
 
 SYNONYMS = {
     "积极": ["积极", "正面", "乐观", "正向"],
@@ -90,6 +87,7 @@ def main():
     print(f"评估 {len(samples)} 条  分布 {Counter(s['gold'] for s in samples).most_common()}")
 
     tok = AutoTokenizer.from_pretrained(BASE, trust_remote_code=True)
+    token_ids = {label: tok.encode(label, add_special_tokens=False)[0] for label in SYNONYMS}
     tok.pad_token = tok.eos_token
     if args.cpu:
         model = AutoModelForCausalLM.from_pretrained(
@@ -103,7 +101,7 @@ def main():
     model.eval()
 
     has_think = "enable_thinking" in (tok.chat_template or "")
-    ids_map = LABEL_TOKENS
+    ids_map = token_ids
     names = list(ids_map)
 
     results = []
@@ -167,9 +165,10 @@ def main():
     print(f"\n  按预测类别的分布（看中性有没有被预测过）：")
     print(f"    {Counter(r['pred'] for r in results).most_common()}")
 
-    json.dump(results, open("D:/ai/logs/eval_jev_emotion.json", "w", encoding="utf-8"),
+    os.makedirs(f"{ROOT}/logs", exist_ok=True)
+    json.dump(results, open(f"{ROOT}/logs/eval_jev_emotion.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    print(f"\n 明细 D:/ai/logs/eval_jev_emotion.json")
+    print(f"\n 明细 {ROOT}/logs/eval_jev_emotion.json")
 
 
 if __name__ == "__main__":

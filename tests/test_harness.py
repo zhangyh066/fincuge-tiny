@@ -28,6 +28,8 @@ class HarnessAnswerTest(unittest.TestCase):
     def setUp(self):
         self.h = Harness.__new__(Harness)
         self.h.tok = FakeTokenizer()
+        self.h.dev = "cpu"
+        self.h._encode = lambda row: torch.tensor([[0]])
         self.h.versions = {name: f"{name}-test" for name in ("emotion", "newscat", "entity")}
         self.h.used = []
         self.h.logs = []
@@ -49,14 +51,18 @@ class HarnessAnswerTest(unittest.TestCase):
         self.assertIsNone(res["schema_valid"])
         self.assertEqual(self.h.used, [])
 
-    def test_no_event_type_returns_no_without_inference(self):
-        res = self.h.answer("甲公司被查", task_hint="entity", event_type="无")
-        self.assertEqual(res["status"], "no_event")
-        self.assertEqual(res["answer"], "无")
-        self.assertEqual(res["decision_reason"], "no_applicable_event")
-        self.assertEqual(res["missing"], [])
-        self.assertEqual(res["generation_count"], 0)
-        self.assertEqual(self.h.used, [])
+    def test_no_event_type_uses_generic_extraction(self):
+        self.fake_generate(("相关事件的主体是甲公司。", 0.95))
+        res = self.h.answer("甲公司积极履行社会责任", task_hint="entity", event_type="无")
+        self.assertEqual(res["status"], "completed")
+        self.assertEqual(res["answer"], "甲公司")
+        self.assertEqual(res["instruction_source"], "generic_no_event")
+        self.assertEqual(res["decision"], "hint")
+        self.assertEqual(res["decision_reason"], "general_event_ood")
+        self.assertIn("general_event_ood", res["flags"])
+        self.assertEqual(res["generation_count"], 1)
+        self.assertEqual(self.h.used, ["entity"])
+        self.assertEqual(self.h.last_row["instruction"], "分析以下新闻，抽取相关事件的主体信息。")
 
     def test_event_type_builds_training_instruction(self):
         self.fake_generate(("信批违规事件的金融主体是甲公司。", 0.95))
@@ -107,7 +113,19 @@ class HarnessAnswerTest(unittest.TestCase):
         self.assertEqual(res["missing"], ["task"])
         self.assertEqual(res["generation_count"], 0)
 
+    def test_vote_is_disabled_by_default(self):
+        self.fake_generate(("信批违规事件的金融主体是甲公司。", 0.80))
+
+        def unexpected_vote(h, row, max_new):
+            raise AssertionError("默认路径不应触发投票")
+        self.h._generate_vote = types.MethodType(unexpected_vote, self.h)
+        res = self.h.answer("甲公司被查", task_hint="entity", event_type="信批违规")
+        self.assertEqual(res["generation_count"], 1)
+        self.assertIsNone(res["vote"])
+        self.assertNotIn("voted", res["flags"])
+
     def test_unanimous_vote_is_hint_and_records_four_generations(self):
+        self.h.enable_voting = True
         self.fake_generate(("信批违规事件的金融主体是甲公司。", 0.80))
 
         def vote(h, row, max_new):
@@ -137,6 +155,31 @@ class HarnessAnswerTest(unittest.TestCase):
         first = self.h.answer("甲公司被查", task_hint="entity")
         second = self.h.answer("甲公司被查", task_hint="entity")
         self.assertNotEqual(first["request_id"], second["request_id"])
+
+    def test_task_specific_training_length_is_enforced(self):
+        class CharTokenizer(FakeTokenizer):
+            def encode(self, text, add_special_tokens=False):
+                return [ord(ch) for ch in str(text)]
+
+            def decode(self, ids, skip_special_tokens=True):
+                return "".join(chr(i) for i in ids)
+        self.h.tok = CharTokenizer()
+        self.h._encode = lambda row: torch.tensor([self.h.tok.encode(row["input"])])
+        row, truncated = self.h._fit_to_training_length(
+            {"instruction": "主体", "input": "abcdef"},
+            {"train_seq_len": 5, "reserved_output_tokens": 2},
+        )
+        self.assertTrue(truncated)
+        self.assertEqual(row["input"], "abc")
+
+    def test_calibration_only_applies_to_matching_adapter(self):
+        self.h.calibration = {"entity": {
+            "adapter_version": "different", "hi": 0.7, "lo": 0.1, "calibrated": True,
+        }}
+        self.assertFalse(self.h._skill_config("entity")["calibrated"])
+        self.h.calibration["entity"]["adapter_version"] = "entity-test"
+        self.assertTrue(self.h._skill_config("entity")["calibrated"])
+        self.assertEqual(self.h._skill_config("entity")["hi"], 0.7)
 
 
 class VoteDetailTest(unittest.TestCase):

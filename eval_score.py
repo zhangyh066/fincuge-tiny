@@ -25,10 +25,12 @@
 
 用法：
     python eval_score.py --limit 120 --cpu
-    python eval_score.py --limit 600 --adapter D:/ai/out/adapter-emotion-vb
+    python eval_score.py --limit 600 --adapter weights/emotion
 """
 
 import sys
+
+from runtime_config import ROOT, DEFAULT_MODEL
 import os
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -45,9 +47,9 @@ from peft import PeftModel
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prompt_util import build_user_text
 
-BASE = "D:/ai/models/Qwen3-0.6B"
-EVAL_JSON = "D:/ai/data/fincuge/emotion_eval.json"
-OUT_JSON = "D:/ai/logs/eval_score_emotion.json"
+BASE = DEFAULT_MODEL
+EVAL_JSON = f"{ROOT}/data/fincuge/emotion_eval.json"
+OUT_JSON = f"{ROOT}/logs/eval_score_emotion.json"
 
 LABELS = ["积极", "消极", "中性"]
 # 训练数据里实际出现的 5 种前缀（含结尾差异），顺序按出现频次
@@ -63,7 +65,7 @@ def gold_label(txt):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=120)
-    ap.add_argument("--adapter", default="D:/ai/out/adapter-emotion")
+    ap.add_argument("--adapter", default=f"{ROOT}/out/adapter-emotion")
     ap.add_argument("--cpu", action="store_true")
     args = ap.parse_args()
 
@@ -169,6 +171,7 @@ def main():
         print(f"    {lab}: 精确 {p:.2f}  召回 {rc:.2f}  F1 {f1:.2f}  （{sum(1 for r in results if r['gold']==lab)} 条）")
 
     print(f"\n  预测分布: {Counter(r['pred'] for r in results).most_common()}")
+    os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     json.dump(results, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"  明细 {OUT_JSON}")
     print(f"\n  对照：只看第一个词的做法，同一 120 条是 65.0%")

@@ -21,7 +21,6 @@ class ResultMappingTest(unittest.TestCase):
             ({"status": "completed", "answer": "积极", "decision": "hint", "schema_valid": True}, ("积极", "建议核对")),
             ({"status": "completed", "answer": "我不确定", "decision": "abstain", "schema_valid": False}, ("我不确定", "拒答")),
             ({"status": "need_input", "answer": "请选择事件类型"}, ("请选择事件类型", "需要补充")),
-            ({"status": "no_event", "answer": "无"}, ("无", "无适用事件")),
         ]
         for res, expected in cases:
             with self.subTest(expected=expected):

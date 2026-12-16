@@ -10,14 +10,16 @@
 import json
 import os
 import sys
+
+from runtime_config import ROOT, DEFAULT_MODEL
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from train_sft import extract_entity, entity_match   # 判分器唯一真源
 
-TRAIN = "D:/ai/data/fincuge/entity_train.json"
-EVAL = "D:/ai/data/fincuge/entity_eval.json"
-BASE = "D:/ai/models/Qwen3-0.6B"
+TRAIN = f"{ROOT}/data/fincuge/entity_train.json"
+EVAL = f"{ROOT}/data/fincuge/entity_eval.json"
+BASE = DEFAULT_MODEL
 
 
 def audit(path, tok=None):

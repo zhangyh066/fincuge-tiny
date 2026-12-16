@@ -17,11 +17,13 @@ import os
 import re
 import sys
 
+from runtime_config import ROOT
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from train_sft import extract_entity, entity_match  # 判分唯一真源
 
-EVAL = "D:/ai/data/fincuge/entity_eval.json"
-CACHE = "D:/ai/logs/eval_entity_cache_adapter-entity.jsonl"
+EVAL = f"{ROOT}/data/fincuge/entity_eval.json"
+CACHE = f"{ROOT}/logs/eval_entity_cache_adapter-entity.jsonl"
 
 # 机构名后缀（长的放前面，正则里先匹配更长的）
 SUFFIX = ("股份有限公司", "有限责任公司", "有限公司", "公司", "集团", "股份",

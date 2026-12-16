@@ -7,6 +7,8 @@
 
 import sys
 
+from runtime_config import ROOT, DEFAULT_MODEL
+
 sys.stdout.reconfigure(encoding="utf-8")
 
 import torch
@@ -14,7 +16,7 @@ from transformers import AutoTokenizer
 
 import train_sft as T
 
-BASE = "D:/ai/models/Qwen3-0.6B"
+BASE = DEFAULT_MODEL
 
 
 def main():
@@ -22,7 +24,7 @@ def main():
     tok.pad_token = tok.eos_token
     tok.padding_side = "right"
 
-    ds = T.SFTDataset(tok, 12, 128, "D:/ai/data/fincuge/emotion_train.json",
+    ds = T.SFTDataset(tok, 12, 128, f"{ROOT}/data/fincuge/emotion_train.json",
                       val_ratio=0.0, val_words=[])
     print(f"\n用 {len(ds.items)} 条样本做对比，序列长度各不相同（含 padding）\n")
 

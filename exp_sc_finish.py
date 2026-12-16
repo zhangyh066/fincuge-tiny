@@ -10,6 +10,8 @@ import json
 import os
 import random
 import sys
+
+from runtime_config import ROOT
 import time
 from collections import Counter
 
@@ -19,9 +21,9 @@ import torch
 from harness import Harness
 from train_sft import extract_entity, entity_match
 
-EVAL = "D:/ai/data/fincuge/entity_eval.json"
-SRC = "D:/ai/logs/exp_sc_v2.jsonl"
-DST = "D:/ai/logs/exp_sc_v3.jsonl"
+EVAL = f"{ROOT}/data/fincuge/entity_eval.json"
+SRC = f"{ROOT}/logs/exp_sc_v2.jsonl"
+DST = f"{ROOT}/logs/exp_sc_v3.jsonl"
 N, K, TEMP, LOW = 200, 3, 0.7, 0.89
 
 
@@ -37,6 +39,7 @@ def load(p):
 
 
 def main():
+    os.makedirs(os.path.dirname(DST), exist_ok=True)
     rows = json.load(open(EVAL, encoding="utf-8"))
     idx = sorted(random.Random(0).sample(range(len(rows)), N))
 

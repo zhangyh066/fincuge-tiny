@@ -1,0 +1,3650 @@
+[
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "每次都是打一炮就走，有点出息好不好，培养下感情还不好。",
+    "output": "该文本情感是中性的。",
+    "_source_index": 505,
+    "_sample_id": "d0024f48115bb0535d2d4767fb23ffbea062b8057fbe2f86af6112788d28bc82",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "上蹿下跳的",
+    "output": "中性。",
+    "_source_index": 1474,
+    "_sample_id": "81bdb1b8f1db057d8f89ecd8e9f4971d1e530351d9d6a97b4e73db429ae50dcc",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "坚决反对美股继续上涨，切实维护全球金融市场的稳定!",
+    "output": "所属情感是中性。",
+    "_source_index": 522,
+    "_sample_id": "39781a4b10202d8f2a3ba521a898eafeaf3dc5f3e070002664cd5a0e83188f4d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "晚上公布仁东被蚂蚁借了，被京东收购了",
+    "output": "该文本情感是中性的。",
+    "_source_index": 1486,
+    "_sample_id": "69232b319330bda071c2e78a8454bb7bbb611dfb74638014cecac70cabfe15fe",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "卖机器的是有天花板的。",
+    "output": "中性。",
+    "_source_index": 957,
+    "_sample_id": "ca6372bc5ef74fc3a3ebf0f343422b5b8888848db7ee98571b0cd350b51cdefe",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "晋商啊！贾跃亭！",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 102,
+    "_sample_id": "7b208380f67e10d66a187c1aadcfd5d8a14b5bc71a274b3ff019a66a3abdac4c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "董秘回复的10万吨三元正极材料是否准确？",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 1280,
+    "_sample_id": "159776ab1c65fbe7f422f91d02778ba991ee5bab43cecd2fe8f4dfca2a0bfdf3",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "为什么逾期也披露回复函？",
+    "output": "中性。",
+    "_source_index": 907,
+    "_sample_id": "9d95d79e02107884908e4b6b5befa1c25b5372a3d89f2c0e43b37be07ab50353",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "为什么逾期也披露回复函？",
+    "output": "中性。",
+    "_source_index": 970,
+    "_sample_id": "06a0cb1edaaaa8201bb8a33795146d4427a6d232bb999a007136c113aa68cfe8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "大族激光的走势参考德赛电池",
+    "output": "情感倾向是中性。",
+    "_source_index": 148,
+    "_sample_id": "3b1178b63f94a74bb4f2c8b842dec6713a8e3e16c2e2b69923df0a539ef257d0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "目标价是3.8",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 260,
+    "_sample_id": "5fc0c0f6f903d67e2f03edcf513074b1591c613657306d1795fbab1c2ec4d84b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "中新中新，买了你也不中个新股",
+    "output": "情感倾向是中性。",
+    "_source_index": 985,
+    "_sample_id": "5a1de6073ee5b756fdd18488274316e55e8e1c7ecdf3339661c6b0e9cadb4d4a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "看看长航凤凰，南油应该在5元左右比较合理！",
+    "output": "情感倾向是中性。",
+    "_source_index": 1099,
+    "_sample_id": "4de86f6e736229792ac762fdfac7604abe0d220fac07dcff09d0b2bd5bd614a8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "太原重工狗庄无休止的穷折腾，自己把自己玩死了！",
+    "output": "所属情感是中性。",
+    "_source_index": 1089,
+    "_sample_id": "8653632784b7c555ee3a3ccdca00c9837211414123a3170536c5ae6565b07640",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "没有专业人士，那我就出来说句话吧，当一家公司常年亏损，因某些原因当年盈利。接下来一波蜜汁操作：当年盈利100入了80。你细品。",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 2011,
+    "_sample_id": "13f2aa876d599525e84ab3f7baf08a22a1355fbeec935079a8f1a79b032963ae",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "公司整体的数字化零售业务逆势增长11.40%，营收达1,161,344.34万元。",
+    "output": "所属情感是中性。",
+    "_source_index": 1947,
+    "_sample_id": "260fb9ebb7fe94baf5ed9038668f2a5282e88d52c723ac6a0587d0161827f0a7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "你们买了众泰是不是成天在猜次日涨跌？投资搞的自己睡不着觉这不叫投资叫赌博",
+    "output": "所属情感是中性。",
+    "_source_index": 805,
+    "_sample_id": "d2e6d37965b98fa31a6fc5bc0a34fa96232b8d769215a7e2b0eaf08f45c15952",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "今年没基金炒高送转了",
+    "output": "所属情感是中性。",
+    "_source_index": 1,
+    "_sample_id": "3650c5ea4530b067b70c14e330fa8bf7be81094025a3ca2db965c3d54db44bf7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "今年没基金炒高送转了",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 819,
+    "_sample_id": "0bb28ba9d3ea97a4bfe3c165e4ed0730d6cb13a1e44d008aac31c2e6a1623a1f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "明天可以4.5了",
+    "output": "该文本情感是中性的。",
+    "_source_index": 493,
+    "_sample_id": "88b66103236ca57dfd8991adf0e5e329fcd8fa1f97ec32d0282c53aa5cc25eb4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "这种票涨妹也买，盈利基本靠外销，这样的国情可想而知，还有市场的方向热门五年规划已经指出，她能拿两个月，佩服她，算是上了一课吧",
+    "output": "情感倾向是中性。",
+    "_source_index": 756,
+    "_sample_id": "97ce9cdded6fbb4a3dbe17d183b20e8554a12653476faeded125febdcb1fcc31",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "从最近成交情况来看，随着国际原油价格加速上行，主力正在加快布局，四季度末到一月份或有很多基金进场，静待年报披露。",
+    "output": "情感倾向是中性。",
+    "_source_index": 1540,
+    "_sample_id": "287ddf385a25097b7fbfdff5957071e0ad9a1ee37ac5dc40aa95b0d67a714ca4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "非要看智度的脸色，昨天涨你不跟涨",
+    "output": "所属情感是中性。",
+    "_source_index": 1886,
+    "_sample_id": "e401dbc6557a2446b32b7d495406d51f2d1e9508d7c4b143373e977fcd085b71",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "大家看公告，已经进入预重整程序了。",
+    "output": "所属情感是中性。",
+    "_source_index": 1187,
+    "_sample_id": "093cd4c05428f2b55c8723abe1ad0d4743676d15b313a3aaa687d344f0e97de4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "自从买了你，亏损22万。。割肉吧心疼，不割肉实在熬不住了。心态崩了。",
+    "output": "情感倾向是中性。",
+    "_source_index": 348,
+    "_sample_id": "1040368a8c6cd36f64f4a17d5a3a0598d130a88344fa499e4c3ffed6f03704dc",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "明天打扳15元的年报，让机构一样",
+    "output": "所属情感是中性。",
+    "_source_index": 8,
+    "_sample_id": "08012a1c1700020c8db7c7e0c07fb87280ea9bc240db7196688f10ec72208f71",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "我早就说过了！家长不可能让汽车股跌下来的包括新能源车，因为一台车的组成，牵连着下游上千家公司的产业链，大家懂的……",
+    "output": "该文本情感是中性的。",
+    "_source_index": 1494,
+    "_sample_id": "16b6a4cb0f4496f2b8ee20efedb098af7a17d565628345ed4bdb8e68933d693d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "什么儿啊，科技兴啥？还得是啤酒白酒矿泉水",
+    "output": "中性。",
+    "_source_index": 420,
+    "_sample_id": "64d0cb2e8f2948ee95e2e46544cad854f17e8700dee5c1d1ad0159844125eb09",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "格力加青岛海尔等美的",
+    "output": "中性。",
+    "_source_index": 1212,
+    "_sample_id": "10766a4114ec2e14cbc688be5a5e717debb987bb62c66269adad5e6368384d78",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "我就纳闷是哪个NT老师说35再买的",
+    "output": "所属情感是中性。",
+    "_source_index": 73,
+    "_sample_id": "23525847f53c79edb051053a52c4919fbd8fe3cda12b7415531732c676e57d1c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "中化国际新上的项目现在进展如何？有知道的告知一下",
+    "output": "该文本情感是中性的。",
+    "_source_index": 1749,
+    "_sample_id": "ab3d1c642f9af280d117ccd9ad2aa0ccf4f699afccbe24e04825f53d860d6faf",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "上周五换的航天工程",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 1003,
+    "_sample_id": "a0bcf4d1c09ad90d9e63b945d65f378c6270e7e48cb5f39a5c56b05f5348de0e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "上周五换的航天工程",
+    "output": "中性。",
+    "_source_index": 1909,
+    "_sample_id": "800b9cd98b43b25a439d4d92d10c7ea5142f35e35d4c88b0f0b9af3dd3ca9957",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "发现底层核心技术的摩尔定律（一）",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 1529,
+    "_sample_id": "931f659267a5c9ab35567324e30cba831f3d8f186238d331ea83bf4f0a77f53b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "业绩怎么差股价还18元左右，卖了松发换大元泵业，大元盘子也不大业绩也不错。",
+    "output": "所属情感是中性。",
+    "_source_index": 100,
+    "_sample_id": "80945dea04fdf6621aa106398f239520bb03e8a34781b7426c958ad133c80d5f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "不涨不加仓；不涨不加仓；不涨不加仓",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 1819,
+    "_sample_id": "09092b4cc0c0aeb8676798ff91ab142b1a02b50141bb9369f51f21b456cdb343",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "这么长时间金融成本",
+    "output": "所属情感是中性。",
+    "_source_index": 681,
+    "_sample_id": "0708944c816534bcbc2f331b8b04a771495c577d5e27ba939e7c402afa97817a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "\"致自己，跟对人，走对路，做对事，说对话！感谢静姐",
+    "output": "所属情感是中性。",
+    "_source_index": 30,
+    "_sample_id": "d67861e43828f692a80d7274e950bcf8a46cc62606cb83fe680efd3b04bef1f5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "nmn里加了百灵胶囊，加了冬虫夏草",
+    "output": "情感倾向是中性。",
+    "_source_index": 610,
+    "_sample_id": "f72d1331ff6042f85f1bfd488cfba83afa2b686af28c7c94ff2105b75d4b98b2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "你好董秘，为什么2020年每个季度的净利润比营业收入高出那么多？请说明一下",
+    "output": "情感倾向是中性。",
+    "_source_index": 120,
+    "_sample_id": "c4b7f5688c75401d8bcdf90db4c33aa708eb0280c5c33e646c435de3b7f13233",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "挂13.5走，这价格应该可以",
+    "output": "该文本情感是中性的。",
+    "_source_index": 1916,
+    "_sample_id": "2598ca72c02b2e0d4ad24385c4c501cdaa69ccbd60909dd8f1955126edc8949f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "四个交易日出年报！今天走势似乎预示着",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 80,
+    "_sample_id": "414304d4b19b13767479f6f4af3c4a13bab764daf56f941e5004528a9e9fbdc5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "举报，举报，众泰乱涨瀑。",
+    "output": "中性。",
+    "_source_index": 546,
+    "_sample_id": "8d0b54155c06224969eaf3263c6391c3afda1b30e65e7d4d0ac17f96f51017b2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "6.80见外资都跑了",
+    "output": "所属情感是中性。",
+    "_source_index": 1677,
+    "_sample_id": "de8f7c6c21116a840be78f2357a36294bd8f608f1a08ff98ea72e757af982141",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "下星期卖，第一次买股票哟",
+    "output": "所属情感是中性。",
+    "_source_index": 53,
+    "_sample_id": "27230c6abdfa84534fde0fd19e37fc42ccbbfc58f5490996f946df342166f2ea",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "C5尾端98左右。",
+    "output": "该文本情感是中性的。",
+    "_source_index": 1933,
+    "_sample_id": "6c2e776ca3529718b2772b42ab4d6f685c4f1156fe8ab8938030b84f30bf7352",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "教科书上说，10日线坚挺上扬，5日线下穿10日线即为短线买点，不知准不准？",
+    "output": "情感倾向是中性。",
+    "_source_index": 76,
+    "_sample_id": "ad7caf98d91e6280adb1a8c963c17d1647e87c35c8f105c277f179f8b8117780",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "我是主力，我保证明天不涨不跌。信我的点赞",
+    "output": "中性。",
+    "_source_index": 1232,
+    "_sample_id": "3c2c6dc74413c561d5b857c6fdbfed2b5769e36ac1a15db09e73fbd5adf2328a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "可以展开想象",
+    "output": "所属情感是中性。",
+    "_source_index": 1379,
+    "_sample_id": "cdd8ec458a05191b6c2d1f13e6d6945fff856c497e8268a7e66904899386db4f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "高投入、高风险、高产出、长周期",
+    "output": "该文本情感是中性的。",
+    "_source_index": 943,
+    "_sample_id": "1211d26efa6be82c54890b89b7ba0c474069726224601ebd6d7d4dbffee1368c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "江恩理论一一分析均线一一均线排列有序向上均为发散对股价起支撑作用，股价是皮球，均线弹簧，反弾二百出仓",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 54,
+    "_sample_id": "52a1a935148715f654bafad0045f474e4ea0fa4a424de4942093906b6e2eb936",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "这跟江铜差了7元，早知道多买点江铜了",
+    "output": "中性。",
+    "_source_index": 137,
+    "_sample_id": "abd882c2e1896da5a0a18982e2a0af17e6d86a519241121cfddfc883dc337297",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "三月一周年回本四月拔高7月见顶回落完成今年的轨迹18后加速行情快速拉高走完第一波60还是有希望的需要时间",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 106,
+    "_sample_id": "9d307471ec68c7cc263c77ffa87fc79ba486d27f84918ee845c68c5770c2df92",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "A股的区块链概念有机会吗",
+    "output": "该文本情感是中性的。",
+    "_source_index": 1676,
+    "_sample_id": "244fc24ec6aa6b28842f3b113c9191aaa4c2bcfcf0dcc5d98ef0b22e4acaee91",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "风力发电没有补贴了，这股还行吗",
+    "output": "该文本情感是中性的。",
+    "_source_index": 773,
+    "_sample_id": "b46a378a8c43f0d8a6051feddb7aa9ac92b881d0af7ecff04e8949b76d105ace",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "今天集中度是7.92，明天就很关键，如果涨肯定爆涨，如果跌了然后筹码集中度还变大了就是说大于7.92，止损出局!",
+    "output": "中性。",
+    "_source_index": 2016,
+    "_sample_id": "4322e2c33ac0633c80046a13563afc389c926e3873dc93863a4e56b7b98da61b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "兄弟们，我每天发一贴骂cp拉基和好了伤，你们支持吗",
+    "output": "所属情感是中性。",
+    "_source_index": 140,
+    "_sample_id": "8bcf440661a4a8675705bab69c6f4adc3931cfd327010ed71339382e311a27ad",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "兄弟们，我每天发一贴骂cp拉基和好了伤，你们支持吗",
+    "output": "情感倾向是中性。",
+    "_source_index": 280,
+    "_sample_id": "6f774ac9a4439b900528aea5cc5d7cf0d6f03807db6973c51889ce293d668fad",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "股宅来了",
+    "output": "所属情感是中性。",
+    "_source_index": 1023,
+    "_sample_id": "e2ca697ab70b5e16bcd9060471017923aca4accf05f5f88d6f2cf437225f942a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "英雄不问出处，美女干饭不问斤数。",
+    "output": "所属情感是中性。",
+    "_source_index": 569,
+    "_sample_id": "013aea6365d40a8a8fb8a2197bbf9609534c9b3706d6fdc4a52ca9e07263ca13",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "7.11买入，长线投资",
+    "output": "所属情感是中性。",
+    "_source_index": 1975,
+    "_sample_id": "62c9ac5c67e0b3033a132b6d20938d6ed3b813eb5253a964966ddcb04dc0423c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "刚从东方园林楼前有过",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 326,
+    "_sample_id": "7273f85fd398b86fb9ca263d25409e8fa33b85060acc95c0fbaa409da82a8b2f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "不收白不收！不排除进一步提高股票印花税的可能！",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 1959,
+    "_sample_id": "8c94eaadbd823a839593b419d4bd63790d58a4ea9645099f07b3193537829816",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "最亮的仔，搞照明的就是亮！！",
+    "output": "情感倾向是中性。",
+    "_source_index": 1602,
+    "_sample_id": "e766718015443d67f1a4bc672f8ba90bfa1f99f335fc03b005fd48272e36c9f1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "紫光国微，天通股份，江苏国泰，共进股份！",
+    "output": "情感倾向是中性。",
+    "_source_index": 263,
+    "_sample_id": "526b3e9b92723ae7a0fee80701e6a480e46e52dffc54c7bd6b4027ea49ea5837",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "不跟特高压？",
+    "output": "情感倾向是中性。",
+    "_source_index": 395,
+    "_sample_id": "256e56a7f0f7313c7c1ca1a30bd9631cc139e723b6474e715aa63a0d858f0c33",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "解禁猛如虎！就问你怕不怕！",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 577,
+    "_sample_id": "ea25ecb9c6a02765f45db26d8dfb0515cda2fd79e3ce375fb1f77ad6a96e4f6c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "解禁猛如虎！就问你怕不怕！",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 911,
+    "_sample_id": "a7203ac205f39ad1ea613ac274235ad5a7597bad0aedb1f33e66fce23cd51023",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "今天开股东大会，我投了一个反对票！有闲钱购买理财产品，都不知道拿出来一部分回购股份？",
+    "output": "情感倾向是中性。",
+    "_source_index": 1168,
+    "_sample_id": "65444cde10ae232962352868d0681bbba2488fa3f8575beaf9ccade3e08be367",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "今天开股东大会，我投了一个反对票！有闲钱购买理财产品，都不知道拿出来一部分回购股份？",
+    "output": "中性。",
+    "_source_index": 1245,
+    "_sample_id": "bd9fca7c22ac28b8bfe195143aa47e529d314dd6b3e6d9e6987b7ab241f09744",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "一季度业绩同比下降百分之？求答案。",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 1261,
+    "_sample_id": "3068e59069531d5650f6deff8c12bfa1319880c6024a7f6c2de7d8a200c8044b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "今天行情怎么样，瑟瑟发抖",
+    "output": "中性。",
+    "_source_index": 123,
+    "_sample_id": "941de7160c6e46c74ac2220060681c55737a13bbc3508b135213a16683873e12",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "今天行情怎么样，瑟瑟发抖",
+    "output": "情感倾向是中性。",
+    "_source_index": 1932,
+    "_sample_id": "71b0f648f3a74d47b7080df7755b94813bf9612fc565fed19a0b88f587dd02c5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "，，，，，",
+    "output": "中性。",
+    "_source_index": 1118,
+    "_sample_id": "65c73a0787ab5ad8ec4fff557e037dd27f571b8536769d3149a1e882b14e8f4c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "勤上光电年报盈利5000万大疆无人机并购勤上光电今年摘帽，更名为大疆光电。。。",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 314,
+    "_sample_id": "08864dc04abda863c5cea2ce273893b7dc03f241aa81bd078e5bc826b5e5f309",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "勤上光电年报盈利5000万大疆无人机并购勤上光电今年摘帽，更名为大疆光电。。。",
+    "output": "情感倾向是中性。",
+    "_source_index": 1275,
+    "_sample_id": "27d08c44b1e64810cb21931ef97661868601dc5dd9d68aca4178872f82190613",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "如果到了强弩之末会表现出来的，等",
+    "output": "中性。",
+    "_source_index": 11,
+    "_sample_id": "208d05e6e605b5a1ed5306ea3ebf4ccea5856bd9218598de380338ff7d10dcf6",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "如果到了强弩之末会表现出来的，等",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 1376,
+    "_sample_id": "d4a253500c18dc7669d80f4a7301e7b8ddcbb15bfd226722090e97922828aca5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "你m的啥玩意呀！！看不懂呀！？",
+    "output": "该文本情感是中性的。",
+    "_source_index": 214,
+    "_sample_id": "bfef624ee165ae657dc898b76a19ccc9cc74544d73e1730c204ad69ef4a25462",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "你m的啥玩意呀！！看不懂呀！？",
+    "output": "情感倾向是中性。",
+    "_source_index": 1355,
+    "_sample_id": "caf13b997a49e8bf9c1c87c1bd8e38008bc9df653926f2e2ca3add8f0811d8ce",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "改名（中国铁牛）不是挺好",
+    "output": "所属情感是中性。",
+    "_source_index": 427,
+    "_sample_id": "4a685d0d61d00f5288fa7ac128b575a76521b627f75cedf6406f84b6f8326eb3",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "从没坐过坐交车或开过公交车出行的人来制定公交路线出行g则",
+    "output": "该文本情感是中性的。",
+    "_source_index": 301,
+    "_sample_id": "d882088af8b62e389e306d5af5e55efd322311a069f9cc64eb15758890151374",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "基金经理干嘛去了买几百倍的芯片50倍以上的白酒这么好的企业不买买基金不如自己炒",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 1096,
+    "_sample_id": "70056560d6c815bd4cdbf7f6447fe06530d501050b963b1ce2056f580080240e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "本散户基于对公司未来发展的信心，和长期投资价值的认可，决定持增公司股票50万股，先上图为证。你们要是也买了亏了可别怨我",
+    "output": "情感倾向是中性。",
+    "_source_index": 256,
+    "_sample_id": "84ce42428d45653ceae9d707b0fb522d7ba36af9321e9f216e690dbc69122dad",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "股权登记日是哪天啊？",
+    "output": "中性。",
+    "_source_index": 330,
+    "_sample_id": "c5f47d922794897f800cc8aaf4c6485ab4e7a550221e03281b6ce9f8fe94eab7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "股权登记日是哪天啊？",
+    "output": "情感倾向是中性。",
+    "_source_index": 1447,
+    "_sample_id": "ef99063b6a0a4b7457d5085eee1814b997c3ed79228f74853f2f37fec1230f53",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "好好想想，山西汾酒2020一年涨4倍了，2年涨12倍了，完了完了，跌起来天崩地裂",
+    "output": "以上文本情感极性属于中性。",
+    "_source_index": 1173,
+    "_sample_id": "871c2b56a0d9de3be6f7f710346929a49f180f27eb790942d2c8cfeb9d20bbeb",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "不是说没有公积金的上市公司，就是没有希望的上市公司，环球可是有五元多的公积金吗？为何",
+    "output": "情感倾向是中性。",
+    "_source_index": 657,
+    "_sample_id": "97a47f8287cb5997243ce767952e5c12f4faa0e52da30f64285c59d926a9a34d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "工业自动化茅",
+    "output": "该文本情感是中性的。",
+    "_source_index": 374,
+    "_sample_id": "bbb87d98a27bf9e5de18996448f0056f88897bf23efef775ec136284c0f2c520",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "看看搜于特口罩小龙头的趋势",
+    "output": "该文本情感是中性的。",
+    "_source_index": 57,
+    "_sample_id": "03fd9cab4085b0648536316f0fd9b583c1cf9e4e901ff63f5a7024ead092c879",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "蔚蓝锂芯：锂电池最核心的，日内回踩，20日线附近，继续跟踪观察。",
+    "output": "情感倾向是中性。",
+    "_source_index": 454,
+    "_sample_id": "bbad45bd0598842e09637c1e268dea1d8c99b87a987fec3341cc37c4d0478665",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "不要比脸",
+    "output": "所属情感是消极。",
+    "_source_index": 1174,
+    "_sample_id": "5ce61c52e8fda7af7f57893b3709c30195812c6bec94aa0b64baa8669723f0f1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "这走势,稳健的和基金有一拼!是不是你拿的筹码太多了,它们不拉",
+    "output": "所属情感是消极。",
+    "_source_index": 1317,
+    "_sample_id": "6a304aba534ff2a3bbeed0d67d3950da1e6aabc2c413ce56070d5a6a15b13c91",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "我想问一下，我国目前唯一的一家成功光刻胶就是这样回报股民的吗？这就是对我国科技冲满希望的下场！天天跌",
+    "output": "消极。",
+    "_source_index": 465,
+    "_sample_id": "414c2d2d10868d691be0bc851def4cda9985183656461182e969eaf00dc5512e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "估计要做破一下5元了，大盘太差了！",
+    "output": "所属情感是消极。",
+    "_source_index": 1293,
+    "_sample_id": "a93608c5dfe41ba71904bc37d05dd6bb78c46162621439902b262c8b79ed1666",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "今天底部放量了",
+    "output": "情感倾向是消极。",
+    "_source_index": 1731,
+    "_sample_id": "aa98dafc67b850d007dd97a1c8984d1e7752f9cf16ef2060693a58d730f4b167",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "高位大换手，明天必跌，有盈利的兄弟还是快走吧",
+    "output": "消极。",
+    "_source_index": 459,
+    "_sample_id": "864e797fb818e805d6f598c6a5881bb4d261d6fb8de376809eb3c724af3bb314",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "高位大换手，明天必跌，有盈利的兄弟还是快走吧",
+    "output": "消极。",
+    "_source_index": 1703,
+    "_sample_id": "bb8c6deb7cc46b27197edcfe2202bd0b711f9fefd2a0e8d8d615c6f21ff0085c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "这行情太磨人了卖了",
+    "output": "消极。",
+    "_source_index": 700,
+    "_sample_id": "df53773d087681236f7b8194bebf8867118ecd80180eb04274d2bc7cd062025d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "这行情太磨人了卖了",
+    "output": "消极。",
+    "_source_index": 1251,
+    "_sample_id": "b04f34ecabe58c99236d797b48becce640c28c850da0276f27bd8205ddc4c5cd",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "别人尾盘涨，你个螳螂使劲跌die",
+    "output": "该文本情感是消极的。",
+    "_source_index": 72,
+    "_sample_id": "8c10cab3ab623257cbe0c42a5964f4afb59fdec9218fb635e76b04fad12359de",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "别人尾盘涨，你个螳螂使劲跌die",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 270,
+    "_sample_id": "fb2350ab5841c1fe797379265e539680f382727d5b3616539310365b408808f8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "谁真正了解水晶光电公司？招聘信息，操作工人初中就行！技术人员要的都是三本的！这是啥高科技企业？我们上贼船了。水晶光电信息误导！",
+    "output": "消极。",
+    "_source_index": 1504,
+    "_sample_id": "a3e2c4765281c75bfa9b8e3064297d2f42235e7bfc765b3070558b39badabebf",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "发套发的秒，常规操作",
+    "output": "所属情感是消极。",
+    "_source_index": 1845,
+    "_sample_id": "953c2db5f7d16f47b28ddf45c4029b4bd6906abff33edc33ee2b58a4fac10670",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "主力你用力砸！我好补仓！",
+    "output": "消极。",
+    "_source_index": 93,
+    "_sample_id": "b3b29fcb435bbd173e3c7f219d36174e2c7d1dcd028b0f3b0f231fb5e1e16a26",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "这么说吧，谁碰谁死",
+    "output": "该文本情感是消极的。",
+    "_source_index": 1276,
+    "_sample_id": "fdcc0b43bef5ebdbaae9b9be0d424d61f0b9e99e3bdc02052b5fce1503a5a02c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "两根大阴线够结实的，全线回笼资金加仓昆机，备战昆机Ah国.企改革和蚂.蚁金服国.有化A.H借壳",
+    "output": "该文本情感是消极的。",
+    "_source_index": 953,
+    "_sample_id": "ad351612728952083672e84e61eb8cdfab02995d538a76d0d45337ba621a5fda",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "硬气点砸回17，本周站稳18，下周挑战16-17元吧",
+    "output": "消极。",
+    "_source_index": 692,
+    "_sample_id": "38108c5cf63458d33f6568c679ac98452c8db97c7ccc9499e62fb76c8a9579f4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "融资太多，远离！",
+    "output": "所属情感是消极。",
+    "_source_index": 1505,
+    "_sample_id": "5f3c7ae82914992918f9600e26b968984e48907df5bd81b186204d44d5d0ad59",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "因为事出反常必有妖！大盘暴涨煤炭暴涨股价不涨，后面稍微已调整就是暴跌。。",
+    "output": "情感倾向是消极。",
+    "_source_index": 1455,
+    "_sample_id": "39517827fa51efe4f72a058eba799cf691cb8e5217ad4477e66bb118af0c51d2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "虐心啊，这几把什么玩意儿",
+    "output": "所属情感是消极。",
+    "_source_index": 392,
+    "_sample_id": "8a48cea239883609baeb4bcec4d9224c007c3bdf044bab77f100f4c4750b9e19",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "可惜，不在风口上，市场风格变了",
+    "output": "消极。",
+    "_source_index": 516,
+    "_sample_id": "b22ea27687b364a350f99d308b36eadde8b6ee8999c3cb2bd1c1c9347eff0b1e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "我快扛不住了啊。。。这走势",
+    "output": "情感倾向是消极。",
+    "_source_index": 298,
+    "_sample_id": "57cc7e728598013ca09095470ba050ec464c9074b8543633c2d0b575b636d4c0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "我快扛不住了啊。。。这走势",
+    "output": "所属情感是消极。",
+    "_source_index": 1419,
+    "_sample_id": "1d3ebdb7a6f7ff63b9fcbe8144e9d535830aa180a054c88fae118a4060b821d9",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "好了2020年白干了一年工资亏完，2021年加油上班赚钱吧",
+    "output": "消极。",
+    "_source_index": 633,
+    "_sample_id": "b46a9b31453bee777ca262351e5ae2a853c3a9a2c600c996996cc5ae44f97f02",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "看来我昨天清仓是正确的。",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 178,
+    "_sample_id": "4a9152c6015f9483472e2971659a5a6c70666de3260f377ff9607fd0ea7b81b9",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "看来我昨天清仓是正确的。",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 357,
+    "_sample_id": "647faf4b3225ba1886885725d2d63258968dfa9895739cc9882896c566c82caa",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "风华高科五十亿加码电容江海股份估计没市场了一路下滑",
+    "output": "该文本情感是消极的。",
+    "_source_index": 679,
+    "_sample_id": "4a47dbc107dcbc86ffa78bbd839916e6606145c93214f682eac4b5b5fe337cb5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "还不跑，一季度业绩很差，荣耀没有产能，好心劝一下散户朋友，钱不容易挣",
+    "output": "所属情感是消极。",
+    "_source_index": 146,
+    "_sample_id": "e1e100cf5616d06017da65886e90ef40277a59a80b30eea4e4b4fabdda894df4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "还不跑，一季度业绩很差，荣耀没有产能，好心劝一下散户朋友，钱不容易挣",
+    "output": "该文本情感是消极的。",
+    "_source_index": 1854,
+    "_sample_id": "03f79ee7651ce6b479c6d56b16240c041719931bcb9e3309ee6ceb590be5d45f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "如此厚颜无耻之股",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 559,
+    "_sample_id": "961ce2181cf9b27dc3a57c18af1a01c9f1c9000a6f81f8a91570f21eb065b6f6",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "如此厚颜无耻之股",
+    "output": "情感倾向是消极。",
+    "_source_index": 1737,
+    "_sample_id": "cf434dfe650cc6f804290ff01af8802a1235142b1f3be6d36df664879e379cac",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "底下又是大托单，看样子又是老乡别走啊",
+    "output": "该文本情感是消极的。",
+    "_source_index": 597,
+    "_sample_id": "a2b92bd2666f964b57e627da301f3e8232e6f7ef2da48521227f318791764edd",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "年报没几天了，看你能跌到哪里，就静静的看着你zb",
+    "output": "情感倾向是消极。",
+    "_source_index": 86,
+    "_sample_id": "6513017391e4831c2c017669054b8de25278d5d2097e075cae845d8b8bba4eaa",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "年报没几天了，看你能跌到哪里，就静静的看着你zb",
+    "output": "消极。",
+    "_source_index": 1621,
+    "_sample_id": "56e092b1f3dc4d083c5ba5c1549bb58abc7888203cbca292dd7bbe5a51a3791f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "要深套了",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 778,
+    "_sample_id": "8f7809378084f4020a195dfbb379c77dcfd1dfa81a5b3bce7d756906871b71b0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "要深套了",
+    "output": "所属情感是消极。",
+    "_source_index": 1706,
+    "_sample_id": "f0543a6b348cf466370f299bdab01d225d186ec4feb641862ce78b3873a96e03",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "还好减半了",
+    "output": "该文本情感是消极的。",
+    "_source_index": 867,
+    "_sample_id": "47d87c665ba9cd9574f779f1afd2b4fec9de02fdef53301f36199e2b81affcf4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "还好减半了",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 1694,
+    "_sample_id": "864d4b5b801ed7233da0dfaa7d2ea48296f739a3e0f751a0495108ce35fdaa75",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "就算每股盈利10块，这个价格任然偏高！因为你不能合理分红，可能1000年都收不回投资。真敢炒！",
+    "output": "所属情感是消极。",
+    "_source_index": 1668,
+    "_sample_id": "3a266b756772dbf46c83ea33f95a50840074002373cc3a52a34b76f7a7896c11",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "什么垃圾，几分钟才交易1手？",
+    "output": "消极。",
+    "_source_index": 637,
+    "_sample_id": "917a010087a10062a2464e0ff9407d022f51f4c9dfe2eedeb385df0f0cc675ee",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "什么垃圾，几分钟才交易1手？",
+    "output": "消极。",
+    "_source_index": 997,
+    "_sample_id": "59a84a31073bf3ab2d5c8b5cc20b7ee7208de54818f6d6ff6d41b8be5bfb09ef",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "在外兜了一大圈最后还是回归了南油，哎，怎么说呢，价格低吧，反正也跌不到哪去",
+    "output": "消极。",
+    "_source_index": 506,
+    "_sample_id": "b56a89f1a1efc430f327825a59351f484e9b98ef25031dde5a6adf0ac3bb16dd",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "我说他今天回找跌吧。",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 1675,
+    "_sample_id": "cad38cd5a1e45f85db1e45cc1b8b2658629d5f8f4e160312b92fca1464059456",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "露笑科技100亿半导体，你300半导体.一动不动你是王八吗",
+    "output": "情感倾向是消极。",
+    "_source_index": 1177,
+    "_sample_id": "e20c647bdaca4113d05ddd27e4336b0d4b504bf59b21bc1095444e40dd81aa41",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "股价大跌势不可挡",
+    "output": "所属情感是消极。",
+    "_source_index": 1339,
+    "_sample_id": "13184fa87be1e769dcb2c6115357ea5bec9d7b60e8068f823daa29b55e92d2e1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "没人气的垃圾",
+    "output": "情感倾向是消极。",
+    "_source_index": 349,
+    "_sample_id": "1d98b3578133380b458d7f147ef116549823f4c91294f7ab32b6463551316e9c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "庄庄哥呀，你要开始有所表现了，现在核心价值股一直都在向上突破，您再这样下去会被市场淘汰的。",
+    "output": "情感倾向是消极。",
+    "_source_index": 1156,
+    "_sample_id": "96753c6e67245f7ad4f2577d31213b3dcc5efe26a5b3c0b6b06f32c3b86a5739",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "今天又是个大跌之日",
+    "output": "消极。",
+    "_source_index": 50,
+    "_sample_id": "916b3a7ef6b90937e0f18a582d856aac032bc747c26876e918ad6acd24361358",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "隆基75时你40，现在隆基113你还是40",
+    "output": "该文本情感是消极的。",
+    "_source_index": 500,
+    "_sample_id": "4c7c1f452e2692a08f0aae0527fd0d15112648e6dba01c4725963b33f3c37dd7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "赚指数亏货币！丢你个锣母",
+    "output": "情感倾向是消极。",
+    "_source_index": 1145,
+    "_sample_id": "c010ebed05c5929c79859d4805d829691ce6c6d61f99b99d9352d8b3dce18221",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "散户别进了，这是垃圾股，听哥一句劝",
+    "output": "该文本情感是消极的。",
+    "_source_index": 184,
+    "_sample_id": "0e03ce4f211a4b76e72b60012db12be927813a0a1dd537aaf1989e236a7b6396",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "已经挂单准备走了！浪费行情",
+    "output": "情感倾向是消极。",
+    "_source_index": 1348,
+    "_sample_id": "45011f4bc6491fd84cb97522b4ddd0de2b9400b437684976d5edd06bff71a2a2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "《华峰铝业》你也是有色金属。在不久的某一天，你也像其他有色金属那样，《涨停板》的板，板一次我看看吧。我太知道你太想板了。",
+    "output": "该文本情感是消极的。",
+    "_source_index": 372,
+    "_sample_id": "3441c06189925cd9e7c6c9147075bdab91a8d8da8410f368ec21390575789f2c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "赶紧卖，要退市哦，老铁！！",
+    "output": "所属情感是消极。",
+    "_source_index": 227,
+    "_sample_id": "712e8f3e98f6058c76c40b75af78ca8170fde4e90cbf2dc51fb10ce810a41063",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "包装低价增发利益输送坑了散户",
+    "output": "消极。",
+    "_source_index": 926,
+    "_sample_id": "227bcba20130292cf4f340c82eeae290434a5008ac11e04702b21b46a4d2dc39",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "包装低价增发利益输送坑了散户",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 1690,
+    "_sample_id": "5e68acfb1c2c0d9224359eceabe6219758ed60bb57bea004022b0a3490db49b2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "拉尔夫呢？割了？",
+    "output": "情感倾向是消极。",
+    "_source_index": 1619,
+    "_sample_id": "740d4eae15648a5729143f16bce3ae04b4a84bc86885fb309c518790c7c72066",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "那么多涨的股票没买，每一次我一买就跌。疯了。",
+    "output": "所属情感是消极。",
+    "_source_index": 580,
+    "_sample_id": "b678421f975cc151f398ab5d609a3d3acdb941f3abc40e6869551af13c07f2d2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "次新股如果不能上市就强势上涨那就有回调50%的可能。",
+    "output": "消极。",
+    "_source_index": 1025,
+    "_sample_id": "61ac45f6885a7d35924dd4f7ffef1949d2189bb3f7795bd7b9ddf3de96f83ac3",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "太好了来个跌停。",
+    "output": "该文本情感是消极的。",
+    "_source_index": 977,
+    "_sample_id": "5e410d40f7d22bf90cc797c2b23525d03c851698736516b58b9cfb34a78faad0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "被仙姐忽悠进来的，就没涨过！垃圾！",
+    "output": "情感倾向是消极。",
+    "_source_index": 278,
+    "_sample_id": "88cf5c41155cd4a25059ae3f121a77d0b1db8c3cc195d0258d7be6f8fe560d8e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "被仙姐忽悠进来的，就没涨过！垃圾！",
+    "output": "所属情感是消极。",
+    "_source_index": 841,
+    "_sample_id": "752ad9071df1bbd68114dfa3cacda4a0e87521b23da88ed648411e42fb98f631",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "快下来，我要上车",
+    "output": "该文本情感是消极的。",
+    "_source_index": 483,
+    "_sample_id": "89dc089f7579a0b9ec1e8f02584e5dd17657b320286b3835ef139e277dc368c9",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "未来新能源汽车龙头，比亚迪，长城，市场占有率未来可期，鉴定完毕！长安？呵呵，不具有代表性，格局太小",
+    "output": "情感倾向是消极。",
+    "_source_index": 1517,
+    "_sample_id": "f7a179664b7a2de92cd5c8f6f28c7c5960c0ced5aa4d1938fa52f8cb47fa83cd",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "这是打压到什么时候才会结束呀",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 1679,
+    "_sample_id": "6f160851176e001d212910454a7f1ce7ae0ac1a049e96447505d1ff097d5a89a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "又要套一批韭菜了~~~~~~~~追高买入的，惨了。。。。。",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 598,
+    "_sample_id": "e5828349d8c3e18301be806ee38b83adec4954821a2386c84778bc3cb30c19f7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "又要套一批韭菜了~~~~~~~~追高买入的，惨了。。。。。",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 1697,
+    "_sample_id": "84a0c61afa5e71b777ab8c07a604205a161e4b0ae9d107279a35bf071223f04b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "\"目前高估值之白酒股之市值实水分充足之虚拟市值,80%以上不可能兑现!\"",
+    "output": "所属情感是消极。",
+    "_source_index": 385,
+    "_sample_id": "fdf6b3fd1622f666aad673fc352ed795ca789e34d6cc8c31c952a6199c57f36b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "你就胯部人士，也敢称奶部",
+    "output": "所属情感是消极。",
+    "_source_index": 1278,
+    "_sample_id": "41740fc2803a0c9e6b50b05fa3c4f6de1e2776eef923270e92b115f711091641",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "以为世纪华通是游戏股龙头，没想到是个水龙头。",
+    "output": "该文本情感是消极的。",
+    "_source_index": 768,
+    "_sample_id": "1605f810c00ef1731618d550da9e966e00bb3a65b8400d4506682368c956f689",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "长安灵车啊！",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 380,
+    "_sample_id": "2ac11eda9e9fdc512ee6ebba4290a91bed5a718ff8681c1ee65eecae1f6ccec2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "垃圾股，诉讼缠身",
+    "output": "以上文本情感极性属于消极。",
+    "_source_index": 512,
+    "_sample_id": "c73684e2e5053d461aadd89a57c0190ec002380143667b119eadfd31f7cc1c99",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "垃圾股，诉讼缠身",
+    "output": "消极。",
+    "_source_index": 1378,
+    "_sample_id": "48affc5574d4b238db680695c946946b021486406ab5de0661ed36d8be4bdeb7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "本人成本22块，坚定持有！",
+    "output": "积极。",
+    "_source_index": 1688,
+    "_sample_id": "e6f28e4da473676c0133680eca7eeeafec1d4ac0d284541ec01a49e2032635f4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "金发科技股吧人气不久会暴涨，至于原因，暂时保密!金发金发，是金子总会发光，光照四野，流金溢彩，金河逐浪，浪尖排空。",
+    "output": "情感倾向是积极。",
+    "_source_index": 1751,
+    "_sample_id": "210c993bf71907ca05a67f733983e11daf3bf18b7d3945a73904de06aab01503",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "底部形态有了，昨天机械有大行情，这支后面可能会有波补涨，关注中",
+    "output": "积极。",
+    "_source_index": 1209,
+    "_sample_id": "a588d7b238890c0e516af5e067884a88dc035fd5103ec4d430ff52f40c7147f3",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "相信金发，能飞天",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1237,
+    "_sample_id": "446ed3e4b00ad842317e9cadc0740427d9ebc7ccb5c0171feb9b805b8cdc3808",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "终于看到希望了那么抗跌的，明天有重大利好公告，祝买进动力快车的同志发大财财源滚滚",
+    "output": "所属情感是积极。",
+    "_source_index": 1867,
+    "_sample_id": "8809fc6733fe0b118cb4204c1107093c26f5afc2ae6f71810f4d22d66eaa41b7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "不用乱叫，19.67低点的确认，然后开启年前行情，",
+    "output": "情感倾向是积极。",
+    "_source_index": 1698,
+    "_sample_id": "10aa5a4f6e6e23cbd896fd36bafdedc64a469451386e84eeabd9be45e590a3b6",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "美的集团目标2万亿，还有1.8倍空间",
+    "output": "所属情感是积极。",
+    "_source_index": 1501,
+    "_sample_id": "8af9e53c8a7be26a64dd2178c05b1a27cfe055d3eb39b9644ccb2da8c503a543",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "夏利牛毕，冲冲冲",
+    "output": "该文本情感是积极的。",
+    "_source_index": 542,
+    "_sample_id": "7adc341fdf4d1d92fc19c01200f35575f744130a83a869daf1ad7b3a9d6a6724",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "中环股份002129创新高，新希望000876，资本持续运作上升中",
+    "output": "情感倾向是积极。",
+    "_source_index": 136,
+    "_sample_id": "98092d96629df99267670e6a1405feb2d2682bcbef4e7ff1dec753f2d88fa325",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "目前量能走势都控制的非常好，就是要这种小涨慢涨，涨不停。",
+    "output": "所属情感是积极。",
+    "_source_index": 1263,
+    "_sample_id": "e8ff94e78ba8255bbded4b1fa762c48339d6acc4e502718bfe69205d14dcb301",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "干翻干满~",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1377,
+    "_sample_id": "350e798927823dedbc99e1800af952e62d7bc9da471d3c7f8ca0c50e0085b13f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "火箭，中铁装配还是吧,这企业发展的好极了",
+    "output": "积极。",
+    "_source_index": 811,
+    "_sample_id": "938633ac1c48e3af4a364ac0c1390a68e1ef4d18792163cbab691bd0d96ad48d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "到30元开始抄底，25元满仓。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 572,
+    "_sample_id": "07dcf84e8d4b56bcea2d2d6bbb0299a7215cc9a844aeb61a64e1b70322e6d18b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "开始你的表演，王者归来",
+    "output": "积极。",
+    "_source_index": 45,
+    "_sample_id": "2f73d54455c0f522306fbc175e53780e77911d2ac47ca7d80d2df6dc609278cc",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "8.45元开始建仓，20万元。",
+    "output": "所属情感是积极。",
+    "_source_index": 1589,
+    "_sample_id": "599ed231682d2e8ba3090418b8be178fd7f42647b011d94a59a56ea66b39d3b5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "今天把你卖了留个底仓全部买入东方财富",
+    "output": "积极。",
+    "_source_index": 246,
+    "_sample_id": "698b07ada8040005495aaa57c6baf5e4bc3a13e5c37b81aaee86560b7eac3409",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "电动车涨价，下午涨停应该没有问题",
+    "output": "所属情感是积极。",
+    "_source_index": 1292,
+    "_sample_id": "36d99329cd88071fae2b699210097cbe72105aa425d6fdbaff2b428f545d69e8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "各位大佬，还能加仓吗，感觉涨的有点多了吧",
+    "output": "积极。",
+    "_source_index": 1670,
+    "_sample_id": "d5a5a9cd54f7f509b07741f7b3a579bc9b088e072d9f0bdc4b6abf6b0ec2c23c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "区块链龙头",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 17,
+    "_sample_id": "2998bb9f53900eec03d73f1fb5c26b375045935e8ce3bc39ad36ff0947d07e2d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "得能源者得天下，光伏、风力，水力等新能源在2021年绝对走牛的板块",
+    "output": "积极。",
+    "_source_index": 1463,
+    "_sample_id": "e625a29f5c796e3acf8832f94eabe99de6eec93c4798c4329929a79e97ee7a93",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "美太阳能新高！",
+    "output": "情感倾向是积极。",
+    "_source_index": 729,
+    "_sample_id": "a3a9f2bca3b00c05bce8fb71da3087acf40427f0efb01c31072cfd12160e393a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "下个热点板块是区块链",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1544,
+    "_sample_id": "c49e86e9dee49a18b74c6a0073a034530a81f1458723b6199f221ae173734b60",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "现在估计处于谷底，放心抄底！",
+    "output": "情感倾向是积极。",
+    "_source_index": 85,
+    "_sample_id": "d133c85cccd83d1f2e1e69eb8a2ae308fbce67c3bd9b6940f76f6ae5e8df9ad2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "现在估计处于谷底，放心抄底！",
+    "output": "情感倾向是积极。",
+    "_source_index": 1231,
+    "_sample_id": "71e335a7981de66bd2d62e3735ab3f7e26ccc4b061a897cbe04d9db428470c5d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "大胆买入，机构资金最近大幅买入，马上就要大涨",
+    "output": "情感倾向是积极。",
+    "_source_index": 1807,
+    "_sample_id": "545f23194e4c3af95c07cc80891d44b2dce79bbf946c58ee316c9d6e5742a67c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "喝酒吃药不会错，速速买入涨停数板开始",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 377,
+    "_sample_id": "cf04b61fdecfe6ef2b7e7b605905e0dd8a414e39f8db750500dd781b03aac2c7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "持股待涨，汽配茅，不会缺席，只会迟到。",
+    "output": "所属情感是积极。",
+    "_source_index": 1738,
+    "_sample_id": "fd7587ba5811a45c70ae34401244d9587f6b2e5c658d32e68fb791aec06c105f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "看了这本书后心态好多了！这是一条长期主义之路，做时间的朋友，在合适的价位买入伟大的公司并长期持有。时间玫瑰",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1002,
+    "_sample_id": "2ca9aca7a28ad0f59c3fec1eaa3c031e3c6368d5c47638338fca81d3e7ef531c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "看了这本书后心态好多了！这是一条长期主义之路，做时间的朋友，在合适的价位买入伟大的公司并长期持有。时间玫瑰",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1616,
+    "_sample_id": "3b3f0d98361f74935a8c63e941cbea94cddeb09d1c67ca529cb279d5c81592e4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "[#大国重器#全球首台国六大跨度举高喷射消防车下线",
+    "output": "所属情感是积极。",
+    "_source_index": 1252,
+    "_sample_id": "db9b630f7c08bdf95f21c55cbeace8a7f6fa4aee164dd9d1e3116c5a4617a76d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "我就纳闷了刚涨停，就那么不看好他。换手率在那当着，别什么都好。这货你见过涨停吗？刚启动啊，行业龙头，独一份。军工概念，明天涨停",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1654,
+    "_sample_id": "8f93701b28ebb161cf883fc59ebe158a23982030d344f567ef333552640687e6",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "今天2.15加仓",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1623,
+    "_sample_id": "7260fb3a8662026139865c21d0483d44a0a0256538c0de55a8e73bb079fdf984",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "有人昨天卖了，有人今天卖了，目前技术指标都不错，资金流也不错，明天是小阴线还是涨停大阳线呢",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1323,
+    "_sample_id": "3d8b4c8ae1a40dd2fbc56e822c1b065c205d984d0bc1753c46c66dc7adc801b4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "我来了，，，收益15走人",
+    "output": "所属情感是积极。",
+    "_source_index": 236,
+    "_sample_id": "179f4223ed270fb68310f538cac81a0732961df56a98891af90f266fefb52ef4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "我觉得集合竞价就板了，新主力板上洗筹。这个目标明天必定要连板吧？我打板又进来了，欢迎虐我。",
+    "output": "情感倾向是积极。",
+    "_source_index": 1791,
+    "_sample_id": "3d6efd86940d1d3b4da9ca7ce5e02b5ccdd22ea0db966ecfd9bd835f182e73a4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "满分！5.5了，好数字……大家伙加油！很快主升浪，浪翻浪，明年一季度12块不见不散",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 639,
+    "_sample_id": "6224b9b532a4d46deb1159b0b59c2ac7c829e0f67ac5090ecc9eae38022d671b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "估计主力今年不会大幅拉升因为哈尔滨项目不着急2025年才开业",
+    "output": "积极。",
+    "_source_index": 496,
+    "_sample_id": "35178d80cceca231c8b551427cabe15c1f9bc72a9c489e5e70dc5a07ec34c25f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "有色涨了，稀土会不动吗？",
+    "output": "积极。",
+    "_source_index": 514,
+    "_sample_id": "4e0ea9e64218eb0c11fc77d1a7e765eecff931e7f1bb66de9b3b4676c2c9da39",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "中科星图已经稳住了！显示出良好的抗跌性了！",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 881,
+    "_sample_id": "ea3f36cb1667e075a7659a380412ff584d1d2d157402b69e21785dd969ed7eaa",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "自即日起联美控股由此开启翻倍之旅其也会成为2021年度内的明星股之一",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1341,
+    "_sample_id": "0365dfc2be37f48b2b2db6b80901ac027df97d131cb3204ba98ce1d8b853718e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "大股东业绩做空疯狂加仓，先ST再摘帽后连板爆发？这手法利害",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 129,
+    "_sample_id": "d58d6c44815ed0a8429ecd843ab8e9f56102c86af01cc7bdad29f8739fe0f664",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "调低建仓目标价，估计在3元/股附近站稳，拭目以待！",
+    "output": "积极。",
+    "_source_index": 2000,
+    "_sample_id": "588f5c8ad7cdd636ae8e4dd471c35d35a33356dcfea9bc6485b29e5eb0d5d180",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "一卖就发射",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 889,
+    "_sample_id": "0ed7068d93bd241673b82407299f4538cd87472e4aabb428dbe5b39b9fdf3dda",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "五粮液全年都没有200亿。美的真的是低估了吧！",
+    "output": "情感倾向是积极。",
+    "_source_index": 1161,
+    "_sample_id": "bbb675b927a6aafca2f4c95bca38e2fa6430c246454bb289d391d4e33cdfa387",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "买入的原因是疫苗免费，但注射材料总得收费，十几亿都接的话，也供不应求啊",
+    "output": "该文本情感是积极的。",
+    "_source_index": 712,
+    "_sample_id": "255f2d9d15c22fbf17936ba9cabd2b151e70c0e153beb830ba82310a7325f248",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "恭喜买入永鼎股份这只做海外大生意的牛股，，，，，，，，，",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1258,
+    "_sample_id": "aa1803ce898147620f68599c24f30d51d2c6ffc4507a3ace0b7c2cb916523fea",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "光伏逆变龙头，市盈率不足100？珍惜手中筹码",
+    "output": "积极。",
+    "_source_index": 1702,
+    "_sample_id": "57771fb72c4695d4d2be2bfd5ba15116fd28bce216b8cba5f5ca82f5cca84577",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "目前大胆持古",
+    "output": "情感倾向是积极。",
+    "_source_index": 870,
+    "_sample_id": "552abb6eaa64d4105b4fd16008eb08b529a3bc1c3d8b561fbc496cadc6718392",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "你的第一大股东是久立特材啊，我啦啦啦.久立特材赚老啦…",
+    "output": "所属情感是积极。",
+    "_source_index": 1705,
+    "_sample_id": "9b663ffe8d29a54ecfc86c49339420b2d16d6b1950319dcaeb4370956d431026",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "地天板来啊",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1318,
+    "_sample_id": "765132d19c4cd5df518aa0d7bf472a80ac9040d87799117aab2e4f62ed3a726f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "买入买入，再买入，，这个位置谁不买入谁是，，，，哈哈",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1440,
+    "_sample_id": "e553bcc12732ae1ed0bdacd24113c1e0439f313335a76d276464f10f720312d4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "狂涨200元历史重影",
+    "output": "所属情感是积极。",
+    "_source_index": 1580,
+    "_sample_id": "17b07d26bcd385c20fb0ee639463e46e89b05bf5d7480d933772256c13855d9c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "老友财神这个股最终能到288一直持有",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1531,
+    "_sample_id": "c0699afa694f333eb1f3285c7038353bdd9c28909ea65535f517290c13af5ad5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "汇川技术今天也是冲百，但人家成功了",
+    "output": "所属情感是积极。",
+    "_source_index": 262,
+    "_sample_id": "e417e583efe0cfc2a939cfcc2539796db7c6ba0334568bd5ce33ac40dccfa4d6",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "大盘闯新高，三美在闯新底。",
+    "output": "积极。",
+    "_source_index": 528,
+    "_sample_id": "015524afcad9bf223732fd6bb7da3e21bf192c7b5896dea2bb3681a17257252b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "今天林洋涨停板",
+    "output": "情感倾向是积极。",
+    "_source_index": 576,
+    "_sample_id": "52faa79bf168a3b4cad5d0c5c5f7a02fbab59a507b59eca64d0c901d4a15882d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "总算进入主升浪了，行业龙头之一。",
+    "output": "所属情感是积极。",
+    "_source_index": 537,
+    "_sample_id": "633b5bffdce226f34ccd7ee5fd86255168e94185b0970b99c16a2aff01acee7a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "一字板来了喝点酒",
+    "output": "所属情感是积极。",
+    "_source_index": 389,
+    "_sample_id": "2205a861c12e58600ceb152411417d58259afa8a40a53ed942b2db2b0a20e78a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "最后抄底的机会不能放过，随着中西地块的逐步开工武夷的大底以后不可能再有了",
+    "output": "情感倾向是积极。",
+    "_source_index": 567,
+    "_sample_id": "9274c278ae7338871592246c54e5549bd5c1d1d1fd30c54160e0104b332925ae",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "年报只要10送5，立马翻身，参考300729从底部18元多涨到100多，主力提前布局",
+    "output": "情感倾向是积极。",
+    "_source_index": 1347,
+    "_sample_id": "626192bfdac5c72c31c9ce0426ad11fbf89b7f91cb9db1c7d81e6c132a32d9b8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "明天继续大涨！！！！$通威股份(SH600438)$$隆基股份(SH601012)$",
+    "output": "情感倾向是积极。",
+    "_source_index": 871,
+    "_sample_id": "b90ea9386c18d4fe51d780e3a1d96c09a7362538e0bfb9a53f1ea2bf427ecfd2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "这个股票从27开始加仓，一直到满仓，降到23块，国产汽车应该算是比较亮眼的，我相信创新高是会的！",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 406,
+    "_sample_id": "9d3757b85b89bb89dd8e8b52df0d766ea3d855ad9c193b26c7dceaa3918513fc",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "满仓梭哈",
+    "output": "该文本情感是积极的。",
+    "_source_index": 980,
+    "_sample_id": "d622ee1bab3b66a795392fce1fdb39e1c6fecad9d1b635f67052022169d78a24",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "这个票应该能到244元。好多机构和大资金已经入驻。兄弟们大胆持有。",
+    "output": "所属情感是积极。",
+    "_source_index": 1009,
+    "_sample_id": "d1aedb4785369e6bc805a3b1a85d3a318466eb2713bdfdf7b2f9a6aae8ea23ad",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "迎驾贡酒超越你，就买迎驾酒喝，不喝你这个辣.鸡",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1423,
+    "_sample_id": "a7c1f1afd419251c6d824de0f50688de78b0731d2ebf8aadc11f33c3550613b7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "19年20年连续大亏的天齐锂业700亿市值连结新高还有人抢到涨停，20亿市值如果真的锂电池材料半导体重组会没人要让它腰斩？",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1810,
+    "_sample_id": "959d9680e11147031c91b6533877dea3635a631f2259d283b78653348205cab4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "加仓。锁仓。",
+    "output": "该文本情感是积极的。",
+    "_source_index": 135,
+    "_sample_id": "3549f27c36b7646dbc21ce11f7ad211fdaeb719c9fa74ab2331c89ac2fdfdff5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "今天加仓机会",
+    "output": "积极。",
+    "_source_index": 1067,
+    "_sample_id": "b4f6de88e85adf988d1ca39902634c65eb96b8fa2dc0d528ad67904512749591",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "坚挺！！牛股！！",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1632,
+    "_sample_id": "5acd22c8d072ce86bcaaa6771db34b979cfd759fb45eb91bba2d7b28ce7cca6f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "明天买入就是中签，心情大好2021年第一签",
+    "output": "情感倾向是积极。",
+    "_source_index": 859,
+    "_sample_id": "c453c2ae2e26fd8665ba52a67c58ce06bf0b46717b4b24abb39195b05438c16d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "金针探底啊，主力行行好明天涨停呗",
+    "output": "积极。",
+    "_source_index": 62,
+    "_sample_id": "87aa4d239f8cd09825e784fd3535f8dd5147e3fc93b3bda4b8c47e56c567cd45",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "明天有机会数板嘛？",
+    "output": "该文本情感是积极的。",
+    "_source_index": 862,
+    "_sample_id": "093da29cfbd0ac3f517f844e3bbd1653a2a9730cbdb8187454d529fc864eca58",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "爽得很，难得的机遇，这个春节是种豆得豆。",
+    "output": "积极。",
+    "_source_index": 785,
+    "_sample_id": "249de94e6cf4a11da19e55d8e43647ba33df620940055cf06cf1614b75646e10",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "目标33，我带领团队来了，大家请放心！拿住就等待起飞，明日多方炮！你能",
+    "output": "情感倾向是积极。",
+    "_source_index": 717,
+    "_sample_id": "3131a825211c9084eb21706e27344e0ba06d55ddc7809d6ede61a0b1839e51ee",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "庄洗盘不要怕，大胆持有，大胆进，此股必上十二",
+    "output": "积极。",
+    "_source_index": 1553,
+    "_sample_id": "cb005a69cb5046855890c6e5c5505902d3f5c1eb3259ab43daccce62d1f0252b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "电子元器件涨价",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 163,
+    "_sample_id": "a927fa2910e06a4fc27720abbb512304f0bf331ab000684036991ef5cd8bdfbd",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "卡特彼勒大涨",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1296,
+    "_sample_id": "2beb70c5403fe2dc6edf02cee2e60da9e69296a96d2281b2d597fa8bbf7071ba",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "直接一字封板，两板后，高开震荡上行",
+    "output": "积极。",
+    "_source_index": 24,
+    "_sample_id": "0a12e85ca196866974b7f330dcfc3bf1d57a3d337308800847c4f25e2ca812d9",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "哎7.04买进一分钟就拉升了哈哈弥补了小商品的损失",
+    "output": "所属情感是积极。",
+    "_source_index": 474,
+    "_sample_id": "be42208f38dc7c97e4e21331c105b98da2a537045e86f81f70e26c787ae5e098",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "100%洗盘，别害怕，正是抄底的最佳时机。",
+    "output": "所属情感是积极。",
+    "_source_index": 1349,
+    "_sample_id": "55a1e5c88390f6954d150fa8dadc3a8a63e5801a22aafae74b5ce18c3f4ce9a7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "贵州茅台和瑞和股份...我就不知道什么叫价值投资了",
+    "output": "积极。",
+    "_source_index": 822,
+    "_sample_id": "c6d4c440f48dcaf9a5899f5afc0ace9561c89cdb5b4178ef559f186fd907ef7e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "东山你在干啥，还有20%上升空间啊",
+    "output": "情感倾向是积极。",
+    "_source_index": 228,
+    "_sample_id": "e23c95d148fe19aa0579732b4e53f147f8781fcda5070bd76f2e3e575781add5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "牛年蒙草涨，12年才轮到一个牛年，干吧，蒙草主力。",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1639,
+    "_sample_id": "fc7c085fa9c158a0a96d4cd5cc6e6a46cd1b66cb6ce9227dacca95e6bce56346",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "有眼光的资金都流入绩优蓝筹股，两极分化严重。这就是市场的选择。10元见",
+    "output": "所属情感是积极。",
+    "_source_index": 860,
+    "_sample_id": "d1e60a2a9ce7523315838579efdb4637fd29d50aa8de21cbad7123ff64adef37",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "Ok，轻松越过这个小中枢，之后再无阻碍，正式起飞",
+    "output": "所属情感是积极。",
+    "_source_index": 1641,
+    "_sample_id": "34454342155105bc830dc5d09e8223336de48ba6bc16bdc403c19b69743a9e69",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "这么牛逼，怎么总是一卖就涨",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 435,
+    "_sample_id": "92ae486c4a77df9d5e76a385fa095f114e93e78456a7d5f561592d569773412e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "隔壁横店下午可能会跌停。基本面和横店差不多一直想不通股价差距这么大。金逸是广东这边的天气好。第4季度业绩应该是要超越横店了吧。",
+    "output": "所属情感是积极。",
+    "_source_index": 360,
+    "_sample_id": "680a30def19ebce17b39d880dc2eda0fee1130ebb4beda22e5ce5b59ded01346",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "进入周级别调整，耐心。",
+    "output": "情感倾向是积极。",
+    "_source_index": 1931,
+    "_sample_id": "33a299ee2bb2c99a95bef2da387bd5bf35d790449538f05fe2b481abe8c385a7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "各位兄弟，这个星期都是一字板！！！来不了了了板的，下星期好消息，陆续有来坐好！众泰最低上15",
+    "output": "情感倾向是积极。",
+    "_source_index": 1238,
+    "_sample_id": "2c3d974e53514ff830543cdc5b7a472e5ef47f7fc5ae6fc148b2b42798020988",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "喔豁涨停了？有点遗憾，只成交了一部分，1.55成交的。还有一半没成交。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 701,
+    "_sample_id": "884bc698a8fd55f61e3823d3860fa991bfde0f196109bbeaa3c46c9919cdcd6b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "广州移动5G+未来科技实验室揭牌无人汽车曝光。五g的应用端肯定在自动驾驶，未来前途不可限量",
+    "output": "所属情感是积极。",
+    "_source_index": 534,
+    "_sample_id": "34afc3b9aa356dcb84c10219f738d7839f4d6b39b9c98696d3969d8cec3404fe",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "当下行情，妖股是机会，就比谁更妖",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1928,
+    "_sample_id": "7319504e74bb4bdfa8a7edfcb7b9a8aeda700bb5bbfff76d9abbf59fe68f7889",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "近日公告证监会批复南国置业改名中国电建地产",
+    "output": "情感倾向是积极。",
+    "_source_index": 771,
+    "_sample_id": "bc717917eab997615a03b00f2bb74b886da2754364325e5874e7be819771f2da",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "妖股必妖，一定会突破前高",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 290,
+    "_sample_id": "e5ed151534218b45f3f62f216e0fac09813c1b305110d514f433b72d63e65335",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "14:20起飞，大家坐稳了",
+    "output": "积极。",
+    "_source_index": 666,
+    "_sample_id": "d88c0263b48cb158a8cf0c427d5397ef7e52e10439985e9a1143a3c71854b8e1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "14:20起飞，大家坐稳了",
+    "output": "情感倾向是积极。",
+    "_source_index": 888,
+    "_sample_id": "bbf596d9f90023fa1c42d9e1f96e6544c2c34ad0d5fb14f5961bdb665feb873e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "哎呀，80仓位加完了。等吧。拍大腿了。准备中长线拿的，这个价格。闭上眼的＋",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1824,
+    "_sample_id": "8db96add88b7944b097762c97842e6a180c86a46c42d070b7d6e8092bdedb475",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "明天有没有机会涨停，覆铜板涨价了啊",
+    "output": "情感倾向是积极。",
+    "_source_index": 1970,
+    "_sample_id": "2a6162c3f861cd537f02ee42d9ca6494d4f4d118d7837e955bf90fea6427db04",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "今天量能够了，多头趋势走出来了，钛白粉是今日热点，钢铁行业今日也不错，是不是该拉个涨停板，让大家嘻嘻呢。持股待涨。",
+    "output": "积极。",
+    "_source_index": 1519,
+    "_sample_id": "03dbd08d4689c5bbfd227cdbd5ce9761cce2f14252ce0f77a87edbe5caa97698",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "地天板啊",
+    "output": "积极。",
+    "_source_index": 780,
+    "_sample_id": "b082ab2e8905b6830fd8ed83180dde2fb2c47d02b270dedb1d672d8a637608ff",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "五一前，首先是安全的！再其次，盘小，有利可图！",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1415,
+    "_sample_id": "89fad7156ddb057b4dba5ca543d9d16e01c2ae92301f0a518b6b4d6db3f0b7ec",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "梭哈，满仓了",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1976,
+    "_sample_id": "239b74421f72aadf45e3e6b8ecbaf4535e24e343334c39b8f0ac246a5078be33",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "折叠手机与三星合作！",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1753,
+    "_sample_id": "cbdc2544ae422936273dc80cbdde7a461601fe4c92722872f73ea032b0b6582d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "股票健儿~谁主沉浮，阳光总在风雨后!",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 455,
+    "_sample_id": "dcd161f3d6f183d9fba5d5b6c8cf07327190790e027373b5f427114ad808f617",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "海南橡胶行业龙头飙升在即！",
+    "output": "积极。",
+    "_source_index": 1194,
+    "_sample_id": "22a0c1a465153c2a72706224040fa21af4d92a46a8ca5b3c77c2c4442606a50a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "虽然前两天减仓一半，但就持有阳光电源与华友钴业长得也差不多，加油。目前成本是负值，短线中线长线看好你！",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1437,
+    "_sample_id": "197a4d4ee13af33ff42fe76f92771214711f88d2f4bb02a46e6ce08394704c16",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "生产二代生物质油的三聚环保公司的春天即将到来！",
+    "output": "所属情感是积极。",
+    "_source_index": 1133,
+    "_sample_id": "8795b37aee186d38fe9d4173b9a7dc979636471e6f4104f22b04946da4d00688",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "哈哈哈来来来$国网英大(SH600517)$$中泰股份(SZ300435)$",
+    "output": "该文本情感是积极的。",
+    "_source_index": 899,
+    "_sample_id": "1eef66653b2674328bd34a78d2b956bc1313275709d60f254181c305f87f1434",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "加油干到5元",
+    "output": "所属情感是积极。",
+    "_source_index": 1060,
+    "_sample_id": "b584f58ca186e9459ea8d38e6c1e29fe9ba30f12532a1891bf1c99ae5f87bdc8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "公司手里有钱就有机会站上新风口，大量收购农业耕地，搞现代农业，不论是中药种植还是粮食生产最终都是大赢家!",
+    "output": "该文本情感是积极的。",
+    "_source_index": 177,
+    "_sample_id": "5803bc4144386b01d5c0cea561f2d9d94d248c6c073e15c5a64744a2806f12f4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "汇川连续多日小阴小阳向上，有加速上涨趋势，今天刚跨入百元股行列，虽然暂时还没完全站稳，但下周定会把100远远甩在身后",
+    "output": "积极。",
+    "_source_index": 748,
+    "_sample_id": "d4d0d775ed68527073e75c3c5a381a4cd7c49767c31803e265246ee2a36a136c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "东方证券证券茅台业绩有望迎来改善",
+    "output": "所属情感是积极。",
+    "_source_index": 1192,
+    "_sample_id": "c850d752663cbc21ba0fc90ef1e4e9b4dccd89341bed51174795758f56379ca0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "此后股价看高到120，强者恒强！",
+    "output": "积极。",
+    "_source_index": 1031,
+    "_sample_id": "99df6de05a38db0ace71540c1a5ffb24dd5b53cc5c6b007d252b91f23aaef47b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "昨天下车转入航天动力今天就涨停了，哈哈，技术分析的没错，可惜金徽太！",
+    "output": "积极。",
+    "_source_index": 971,
+    "_sample_id": "294bfba4e8d83a56f4f6e838d8388007c7753624a2745804ccae9e1c162a8b8b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "明年继续动荡，可能会涨到3000美元。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 457,
+    "_sample_id": "e81faeefb9326b03e6e2c0c4a4db90b6491849213a8131a96d2e90c0d439156c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "有色大宗开启上涨周期",
+    "output": "该文本情感是积极的。",
+    "_source_index": 291,
+    "_sample_id": "3399d5d99f39ec65096ba305eb124b2db425458b5aa117e321c2ea28626270a8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "坚定持股，即将上涨！",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1256,
+    "_sample_id": "08d4bc7f730f0ee2e77823b2c708b74eefb42688ee639174ddb37b1fb08042e4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "阳普医疗加油，看好你",
+    "output": "该文本情感是积极的。",
+    "_source_index": 790,
+    "_sample_id": "360240fb8227639faf40df2121cb6a28402703962a4e90133ae9c5767b3b2a9a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "今天又是暴力拉升时节",
+    "output": "所属情感是积极。",
+    "_source_index": 255,
+    "_sample_id": "c28083384835271c4acb464f6b79a7902d142e77846519c7cc684767f42c1022",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "中国爱美客：中国轻医美擎天一柱。华熙大部分营收岀自护肤品，昊海高科医美只有20％，以后千万别提＂三剑客＂了，其他二家公司不配。",
+    "output": "情感倾向是积极。",
+    "_source_index": 611,
+    "_sample_id": "1e36c0a9072cbe5d0d80dc945452b9bfeba8050e114f89145b4b298d5cd2d82d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "中泰股份也不错稳",
+    "output": "该文本情感是积极的。",
+    "_source_index": 41,
+    "_sample_id": "74d370cc1820340024b42291823aa5aee7bdbfb86ffd68de00ea1bc589b4289a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "买入一波还是看好的",
+    "output": "情感倾向是积极。",
+    "_source_index": 813,
+    "_sample_id": "3f9cccfc7ac6ba9f87dda3f512a80a8357fe7ff3e2257e2869b738e08e2a0845",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "星期二仙人指路成立，现在为阶段性底部。",
+    "output": "积极。",
+    "_source_index": 1644,
+    "_sample_id": "1507caee1fc5137405f430d667ffbbb34a3e00b14c6bed79e6bbfcc27b300b6e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "160没悬念了，再不上车没机会了，这个是要突破前高也是没悬念的！",
+    "output": "积极。",
+    "_source_index": 46,
+    "_sample_id": "2a45259ad06176253123e5bbdc413e76208e8996cbbc1d09016b74ebd38a3b97",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "救国救民还是要靠酱香型",
+    "output": "该文本情感是积极的。",
+    "_source_index": 185,
+    "_sample_id": "86e219d5f530929b4e3f59c569bac3659c3a9f4ca4c5dab21fb53ea73d8b83a4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "只要你去松山湖中集产业园转一圈，你就会从此死抓中集不放手",
+    "output": "该文本情感是积极的。",
+    "_source_index": 197,
+    "_sample_id": "771c6a40e066aca8fec5bad427683cb8cafb14c6c3a0e9fab4321406139724bf",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "我们的股市就是季节市，不在元旦后就在春节后启动，准备好资金，等他们打下来在进。",
+    "output": "积极。",
+    "_source_index": 653,
+    "_sample_id": "3b816e33228591057adda9a523ce98a228f0c68580b82707b5609ad32771c98b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "未来几次的延期发布时间已确定：分别是1月14，1月21，1月282月4号。敬请期待。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1131,
+    "_sample_id": "89c2e22b064dd583dff8ed913eafb7caec7b6d632eb3554458700b81191aa396",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "漂亮，终于把我逼满仓了",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 745,
+    "_sample_id": "48234654f39eba497a4a5e6e0eb65e15735aaff5260a1b2144ca58af0e6431ea",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "我公司坚定补仓！！！！！",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1550,
+    "_sample_id": "ee4458e920bc98540bff6bffb3ce2e5d4f7f7162ff0e4928ae0cd805b9f17342",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "高开封板",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 503,
+    "_sample_id": "55ab7e0494f018cab50577b70659eb9d6384d49d9c5bf9a21a538cdbc56a86d0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "什么时候一公告开建2万吨项目，立马连续一字板！！现在不买到时就买不到了！",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1180,
+    "_sample_id": "26de3e64ddc6b365750f54611faae9a49ea25c07e69f036f5a377d7326da1d89",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "不知不觉又满仓了",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1840,
+    "_sample_id": "bae486b87c44eb4fa6da51504576f14f7a0520b004612b5acbf231bc8dcc50a1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "别涨上了天，这种核心资产就是业绩暂时不好看，但低吸未来必有厚报",
+    "output": "该文本情感是积极的。",
+    "_source_index": 65,
+    "_sample_id": "ceca920af75be9105f7b9bcd60c9ba4d85ffad5e751c7f0ea7e5d7f962fc4054",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "国务院扶贫办：2021年推动脱贫攻坚政策举措和工作体系向乡村振兴平稳过渡。重大利好",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 64,
+    "_sample_id": "53a39d87eb47b880d88b21fb7f6c3bb20ebad1ec26266ec4d20a62ea8def3eed",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "浙江海纳半导体，对比中晶科技，浙江海纳半导体分拆上市已经值50亿",
+    "output": "积极。",
+    "_source_index": 1320,
+    "_sample_id": "68005caabeac1224580daddce084de0c5c6360f1907e846fa7d1eb8d06875e62",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "向7出发",
+    "output": "情感倾向是积极。",
+    "_source_index": 196,
+    "_sample_id": "f543f35e4bad694fe2284d6702a2e7f7731774847a12dbef56ad1408e0937987",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "十倍股，加油买进。",
+    "output": "积极。",
+    "_source_index": 1079,
+    "_sample_id": "14e3fc85ca6e1ce191d907e8911fc75314d61bf83f95e82b7d1767f6acf67ea8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "南方轴承今受二十日均线支承，量价配合完美，现只有实体阴线加仓，大阳清仓。混时间。供参考。",
+    "output": "情感倾向是积极。",
+    "_source_index": 1055,
+    "_sample_id": "093ef12cc59c5dfc9df7a357aa6b171e9daa5106fa0bcf0eb19cce45b6644401",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "要想走的随时可以走，反正我是坚决不下车的，目标价位50以上。",
+    "output": "情感倾向是积极。",
+    "_source_index": 378,
+    "_sample_id": "3c9b3f99b14654d3f40d09e0ac811e4bc938a74118b063853f1e4d65b0c48522",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "有成妖的潜质！",
+    "output": "情感倾向是积极。",
+    "_source_index": 1548,
+    "_sample_id": "a2b9da2648900c9780898c982b3ea1c4a51407279b479752dc2df2ea1cceba1a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "中国的经济一遍大好！沪，深，创业指数又创新高！",
+    "output": "所属情感是积极。",
+    "_source_index": 1595,
+    "_sample_id": "fb175f0ec1f06b281aa20936b7fb17e3dc8c56e67a32e6757a89dcea96dc30c4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "目前高估值之白酒股之市值实水分充足之虚拟市值80%以上不可能兑现!",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1998,
+    "_sample_id": "e7206d293714b79e814f4370ab82c0a9fabe37accb11db7d87933dd472e10507",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "起飞前的深蹲，最后一次上车机会",
+    "output": "积极。",
+    "_source_index": 1961,
+    "_sample_id": "7ef27bc507fd0d3f8e99f3bbc1b4474f43b4282c4da340ed02f5a774361e49f1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "今天开始锁仓等上6.5就加仓上杠杆",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 564,
+    "_sample_id": "0b4338b1b960634ae287c092cb5a5a5bc9fcddc93b0614ed169f8c6de46329b8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "都有锂电池看看保力新直接20%涨停",
+    "output": "情感倾向是积极。",
+    "_source_index": 1960,
+    "_sample_id": "9c92ab1a4959cd68b340568885cbec476af066df8b99318b4f0af91dbc6e4448",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "向下空间已打开，等企稳，开干。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 428,
+    "_sample_id": "2b634942aa42a1f39c4368e53dba6abc56a2fa0e905372cfead8a58fe2b497c9",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "新和成的上涨完全封杀了金达威的下降，现在的下跌应该是一个机会",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1556,
+    "_sample_id": "b08f024d580d7c119598a917545cfe89f248f4776018298e1f1e4fd7021674cb",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "与美的开启40+的差距，真心祝福差距越来越大，美的好实施并购方案！！！！",
+    "output": "积极。",
+    "_source_index": 323,
+    "_sample_id": "1ae8f05b70834bce1ab60f839fe3cd98a8ffa325c72c10511aa72678a03012b0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "明天，我要打破旧有观念，汾酒价格高了，波动的价差也大了。以后要多t",
+    "output": "所属情感是积极。",
+    "_source_index": 1925,
+    "_sample_id": "30ca691c98a666a1456e4bd804e0bec595836dffa80da3e62f64e043a5c789ba",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "现在河北形势这么严峻，会不会所有环境都要检测啊，明天准备全仓杀入了",
+    "output": "情感倾向是积极。",
+    "_source_index": 521,
+    "_sample_id": "b59e29bdbc6a494e4fe171a0ec47f787c9fa04994eafa13474fe16af807000ef",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "商务部最新消息，利好商超",
+    "output": "该文本情感是积极的。",
+    "_source_index": 452,
+    "_sample_id": "3f9fb9fdf970b9e8dc10f381b0c062b638ae118ba57668813adf5c9c4f6072f6",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "宝剑出鞘。。石墨烯龙头傲视全球→",
+    "output": "情感倾向是积极。",
+    "_source_index": 1603,
+    "_sample_id": "10fb49efd1d99a0f8d6af4fc3b45dda5f4734c461fc1512f4023186d312fc1c6",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "为了庆祝我的葫芦娃再次涨停，我决定周六周日休息在家来回连看两天葫芦娃",
+    "output": "情感倾向是积极。",
+    "_source_index": 640,
+    "_sample_id": "e1cce3afb7591f90ca5f716800cfd66af0f17f37cfd62e4e9f1f5940e5e12ae1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "让张婷来。",
+    "output": "情感倾向是积极。",
+    "_source_index": 68,
+    "_sample_id": "a63e466b114396ba27fd38d5cbd083b5b374303894d8ff8a0a8d79419f8cb35f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "纽交所再反转的可能性很大，A股联通涨停板最迟下周二（即元月12号）来到",
+    "output": "积极。",
+    "_source_index": 1475,
+    "_sample_id": "750b249c9be8d9224da6daf7f46080faac61e1af671d8aba5c7003dcd0008f2e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "钴价主升浪",
+    "output": "所属情感是积极。",
+    "_source_index": 1943,
+    "_sample_id": "b0e9ac1cbd1f0281d99e3ae05cee5a2149d5a81a33097b92022fe811810e0fe4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "马上就要爆发了，子弹准备好了吗",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1408,
+    "_sample_id": "414ae4db3393b06bfe3c9e4328e75c1edcbf59b773766d63c944d83fd798ee24",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "江铃汽车来了，利好云内！拿好等！",
+    "output": "所属情感是积极。",
+    "_source_index": 170,
+    "_sample_id": "7ed698260039edaed3632aefb086f4390c159083e883bbb044e22e2919f70c33",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "翻倍前最后一挖",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1382,
+    "_sample_id": "b6ca47cfa06e6debbbc760ce50a52ebc3fb79f94611508ea19ac849765fcbcd9",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "这次疫情一定会推动医疗软件类爆发的。现在在慢慢积蓄力量。",
+    "output": "积极。",
+    "_source_index": 1600,
+    "_sample_id": "5894a039082fe288e40fc882f093eec7e51a73ae4f02e2427b731f063b5d749c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "汾酒已成为信仰，已成为图腾！！！",
+    "output": "所属情感是积极。",
+    "_source_index": 1774,
+    "_sample_id": "a18d7e640697b2df1b578af756d7d00fc5011766c21e048924912b926e334408",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "J值依然高达93.63，在等待。当J值调整在60附近且出现主力资金净流入在买入不迟。",
+    "output": "情感倾向是积极。",
+    "_source_index": 1445,
+    "_sample_id": "88d25addc3605580826d8f8fd0f55c32672ead6bb9e117cd158cda4f34935c46",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "股票加速建仓，有望突破50",
+    "output": "情感倾向是积极。",
+    "_source_index": 52,
+    "_sample_id": "e6815e22add444dfaefaf2b6ba1656f7c439eece796de8e37af17d643a4a9b78",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "疫苗龙头康希诺飙射",
+    "output": "所属情感是积极。",
+    "_source_index": 775,
+    "_sample_id": "84fa74abab0e8756ccdfefe83d4f5f665b022ca48cd02b8962839c55d6f354c3",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "一直在涨停板上震荡，牛逼",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 480,
+    "_sample_id": "d5fb5ed58feb236814df5988de391ef3d76988e355f0f3441acecea70506d8d9",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "\"站稳6,第一目标价7.8。回头望，这边风景独好。\"",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 2,
+    "_sample_id": "9283a2de8394ffed4a25c52ca02433c823746f828aee814fd0bbf0bd89286eda",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "预言家：跌停买进，抄底上车，五倍起步，十倍续航，百倍目标",
+    "output": "所属情感是积极。",
+    "_source_index": 1669,
+    "_sample_id": "be44d0bfbc8323284d8a60f998576f3c42d0b62104293f8ba6ac0e5b7e1aaa11",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "小米2021年将扩招5000名工程师，占小米目前员工总数超20%。其中相机部在全球设立了9个研发中心，其中5个是国际研发中心。",
+    "output": "该文本情感是积极的。",
+    "_source_index": 383,
+    "_sample_id": "38fc3aa59c3984922039d58039ec4b68d82efac263253fe28d22abc0ba16623d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "航发动力:2021年市值必过3000亿。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 75,
+    "_sample_id": "7165440178b7529b85b12deab2d869dc85f33cabad847682c6622d43e772f8f2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "凡是控股股东减持的，一律看做不看好公司发展前景。",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1802,
+    "_sample_id": "de2d068fca687964fb6fa2b83519901048fd4d2f7af1c2894bc62a1de7251184",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "此股调整后，将大幅上扬",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1255,
+    "_sample_id": "c27dde3b75cf821e99f6f21c51855665946093fcf543dbb913bd96fde30d0e81",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "拿大众喝不起的茅台，模仿了喝的起的可乐。",
+    "output": "该文本情感是积极的。",
+    "_source_index": 716,
+    "_sample_id": "a27d9b6852bfd5ea2c183bab5d74868b731337f6aac68390154ce92fce37ebea",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "从现在开始，开启三个涨停板",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1246,
+    "_sample_id": "1bdc3f4d7b5dc495552ee3e025724836ae11b2af44cdfe3ee45023c1f59cca2a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "该起飞了吧",
+    "output": "积极。",
+    "_source_index": 396,
+    "_sample_id": "3209e08e62b24f2b6b200a3db076f492253bc99d83bc7e438a82214f2fef6291",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "看到最近公司管理层为维护上市地位所做的努力，本人决定增持3万股与公司管理层站在一起！",
+    "output": "积极。",
+    "_source_index": 831,
+    "_sample_id": "81fec9bc21b33dceab111b8c19f46fb77c7aa2dbd595c1699562f9cfed809925",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "我胡汉三又回来了，每次赚五个点就走",
+    "output": "所属情感是积极。",
+    "_source_index": 1064,
+    "_sample_id": "3ae9463580f587a6cda89037b6a0c113d070ec5beef55d117fd39a9c301becea",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "巨亏垃圾股都炒到几十元，宁波海运5元封个板还这么吃力。",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1077,
+    "_sample_id": "35a8e710b51ec522919ac82477e95f5545cdbee552cc4d66a830f62b3242ef49",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "往下只有最多30%空间，往上没有顶，赌一把，继续加仓",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1101,
+    "_sample_id": "8498cc071771a19f193f874c0d5c263faddb0589c22a91250de41af76dc37fbf",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "中国疫苗受欢迎，是对西方最好的回击。",
+    "output": "积极。",
+    "_source_index": 1809,
+    "_sample_id": "1c8540a75790b70d283a2d8e4996061000c096d559038664a422baca23714051",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "主升浪马上来了股友们快抢狗庄的筹码888888888",
+    "output": "积极。",
+    "_source_index": 837,
+    "_sample_id": "b53f5734cbcf7416b809386ad5b76935ffece057527158bcdfb2b576e70a4763",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "还是茅台牛，不断新高",
+    "output": "情感倾向是积极。",
+    "_source_index": 243,
+    "_sample_id": "f8e69c15ad3dd904d383d8da78153b3e8289b1457c51635493167f2036fca748",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "我是想说，易德龙是成长股，即优股，公司业绩也挺好，这个世界重来不缺乏好的公司，缺乏资金的发现。",
+    "output": "所属情感是积极。",
+    "_source_index": 1074,
+    "_sample_id": "cf14f9dab3dc57d22ef08a9ffc41a0fbd6e0548a0a009d330fedc3dc55b98ab3",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "持续关注，资金已准备好，等待放量",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1953,
+    "_sample_id": "c5a2d45e0d8f53038977baba76d24a175cdefebfba344aa484bedf53ec61b961",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "老夫承诺明日实盘买进44万股，然后上图为证。",
+    "output": "积极。",
+    "_source_index": 398,
+    "_sample_id": "4ccddbea3f180d525f6d07468c0aa876ad0e974fa7695c812a3423afbfba29b6",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "你到底什么时候大涨，光阴似箭那",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1534,
+    "_sample_id": "453a217be57ddf6f6ae29a456b30a2267b8753f66cd9f4ac8dec6251bca07593",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "周线级别的上升，海南板块。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 635,
+    "_sample_id": "ebd26e7efcb82573ec5d2647bf655ec2615ea3fd966b100ee3c29f51774b033e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "周线级别的上升，海南板块。",
+    "output": "所属情感是积极。",
+    "_source_index": 1018,
+    "_sample_id": "47a256d5f4ff1090762cbbdb6d12c679d2f5964365f08748a5b945ea68c5a03c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "盘中洗盘完成，为强庄点赞！",
+    "output": "情感倾向是积极。",
+    "_source_index": 1122,
+    "_sample_id": "7e86e7f697f511a2cc68ce53cc64df4719b95407a687cf8ea24d54197c49fd92",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "历史底破净，几分钱内密集放量，急促洗盘可能有消息，提防近期拉涨洗盘",
+    "output": "情感倾向是积极。",
+    "_source_index": 1695,
+    "_sample_id": "9fe65628d63b48fe63b9f0014f8a9716a3aba5163f0bf14042ddf9046ac40233",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "不锈钢期货涨停了",
+    "output": "所属情感是积极。",
+    "_source_index": 669,
+    "_sample_id": "2a9fee6d9c11cce9cc04369758a0ebe2e804d76609c06ffc2975e6ba9b78ef10",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "港股价都快95了，对比一下其他保险股的AH股价，现在的价位能说高吗？这大概就是北上资金抢筹的原因吧。",
+    "output": "该文本情感是积极的。",
+    "_source_index": 621,
+    "_sample_id": "9597b9a0662ed5a745a9db22ae394e7be57b9f5183dfaa7cf902b40284974560",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "10.04已经全仓杀入！坐等吃肉肉",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1646,
+    "_sample_id": "b6ad46fb51934635b95411d34802db9c0787039139888c1f61f85f3553ef4ab5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "年线4.06元以下抄底，目标6元。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 249,
+    "_sample_id": "fd059483c07eac05808493723b55532dfbd4ee4d3d99d23d6e06a43e86d8b378",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "期待大阳，追超京运通",
+    "output": "该文本情感是积极的。",
+    "_source_index": 361,
+    "_sample_id": "1e49702cddb8045921dd1a340bdf31d349d459f91604696bd769b6ec41ed8011",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "锂电池都炒几年了，涨了很多倍，电机的技术含量比电池高，不出意外的话，该炒特斯拉电动机的国产替代，大家准备好吃肉吧！",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1356,
+    "_sample_id": "9e2b0452ac7691ffdd18d37863fa9f95dadb3eb9b28a0fb2c48761ebe41052c4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "市场不可能永远不能错。坚定看好双箭股份的未来！",
+    "output": "所属情感是积极。",
+    "_source_index": 1364,
+    "_sample_id": "316d9217d72791af3d9dffc2daa0ace73c82136725bb22559100d50d5fc57e47",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "那些说要涨到20以上的托狗呢？出来了。。。",
+    "output": "情感倾向是积极。",
+    "_source_index": 204,
+    "_sample_id": "2d44e9ad7b10b3adcda446a4644bcab1cc209a227c7100570b7c922cb35eabda",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "昨天恒泰艾普大涨20%。今天，石油价格又大涨。石化油服今天能不能给个涨停板？",
+    "output": "情感倾向是积极。",
+    "_source_index": 1554,
+    "_sample_id": "9f518dd2d26a04b3ebf61422f6849cab8e31ff3af930dae6a2721fe8909ace3d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "明天收个阳，站上8元就心满意足了",
+    "output": "情感倾向是积极。",
+    "_source_index": 538,
+    "_sample_id": "9fbfb76941c6085cb008b62cbb85a9b3415be7939dc8dfb916f025e17422aeec",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "这段时间碳排放走热，美国重入协议，两会有望重视环保。紫星的碳排放可以多谈一下",
+    "output": "该文本情感是积极的。",
+    "_source_index": 486,
+    "_sample_id": "2d424d0157f5baec3098aa6838d4fc9c7d6037191a17ab56d35c38c20015a13f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "这段时间碳排放走热，美国重入协议，两会有望重视环保。紫星的碳排放可以多谈一下",
+    "output": "积极。",
+    "_source_index": 1988,
+    "_sample_id": "3b8dbc9dac973ac38be29e1a3fd4905a5023388ae010428a3a74181c62077477",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "中航系里唯一两只没翻倍的票飞亚达和宝胜股份两选一",
+    "output": "情感倾向是积极。",
+    "_source_index": 908,
+    "_sample_id": "a8decd1e0f8e296ec805cb9d50bb76f77b8fda24196575ca1f736da1ff60d82a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "今天应该能破22,我想建仓进场",
+    "output": "积极。",
+    "_source_index": 1578,
+    "_sample_id": "41cebfc2f8c123c37cc469f17612d9ce7714486da069e307acdff82c09db7354",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "明天轮到你登台了！仅供参考！",
+    "output": "所属情感是积极。",
+    "_source_index": 1116,
+    "_sample_id": "6e77ffcf59f04ffaf24113a865f3afe1925be98a3b0352313abee5e21c6c5db8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "没增发之前想涨！门都没有，公司会压住利好不发，配合特定对象稳住股价，估计140之下125之上是公司理想位置！",
+    "output": "所属情感是积极。",
+    "_source_index": 893,
+    "_sample_id": "33bbf83a8fd4690e7f1d8cf7b27eb248a4a924c831cb4bde04eab697ff947031",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "话不多说→_→明天开始大反攻，目标不变翻倍行情",
+    "output": "积极。",
+    "_source_index": 1338,
+    "_sample_id": "5358e664585d9557748e9ba4a387c67d2e5b59ddc2d4e26be1cb1bac082a19fe",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "公司这么有钱啊！居然自己资金建设锂电池生产线.真的不要定增吗？可以把宁德时代拉过来定增",
+    "output": "所属情感是积极。",
+    "_source_index": 1724,
+    "_sample_id": "e96c43fb06f4f81c144aad4647c9dfb2705bbee94ce5c5cb1600ea2d13700935",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "加油(•_•)，拉吧。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 641,
+    "_sample_id": "56b08e4a6f4a2d96fff45db359cc114231c7f9136e6c1433f7e5dbf52d275371",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "老夫掐指一算，收盘可能又是个带长下影线的光头阳线，每天这样有意思吗？",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1020,
+    "_sample_id": "45c280daa01bb6ae157d771b126bd40516c146928abd641e573ffe0e02556b16",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "环保板块都10个点了这3天，这货还只有4个点，我也是服了。",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1796,
+    "_sample_id": "4310a5a731701e022f1ee446337ad4e28aaf3c35ceb4a0c2dd07cf1129a17626",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "迦南智能（300880）下周破30元，请做好心里准备。",
+    "output": "情感倾向是积极。",
+    "_source_index": 190,
+    "_sample_id": "1a026ed4f4bf3bc2c86fa41388c01e659386814c752e662f7d2325ef4e7494c0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "主力抱团股才是大势所趋，不入有风险的股票，确定性才是真理，比如各行业大龙头",
+    "output": "情感倾向是积极。",
+    "_source_index": 962,
+    "_sample_id": "b24c0a5bd1efa1f0d216c0325e31b0022155840f881e7ea23af48b331c9ed236",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "敢死队往上冲",
+    "output": "情感倾向是积极。",
+    "_source_index": 299,
+    "_sample_id": "62b271f553cda8d576f4a5295a58578fe34b138be1598cab58df5b5ba97c0e2a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "放心持股！小姨妹今晚在闺房里给我说的。一个字“干”",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1779,
+    "_sample_id": "95edaf02c52e724bc44e6662e407c7057f0ea631b21a53b95f0900091ac23f22",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "仍然坚持长期持有",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1795,
+    "_sample_id": "05d60262a72786195b45f3d5874f4353a5ca28de9e242a938bb90985612530cf",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "恒立老大，三一老二，百元股不是梦",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1532,
+    "_sample_id": "840b1707d5e5c6a91322617669819d2b12889474d15c3338eb960809bdc6d952",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "和洛阳钼业一样的盘子，营收和利润都比洛阳钼业高，还有洛阳钼业没有的镍矿，加仓潜伏了。。",
+    "output": "所属情感是积极。",
+    "_source_index": 843,
+    "_sample_id": "0194c20a47a60dc901e4e55e9eb9ce02145493d396fbd521965bb8a435f864c5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "两市唯一一家持有万华化学1200多万股的上市公司，价值13亿",
+    "output": "积极。",
+    "_source_index": 1973,
+    "_sample_id": "f6b0a4c6d10f2a3771e3cf4cb68f70366ce3b17ea07e79a33b2c4b9a32380087",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "双底成立。明天雄起！国新！",
+    "output": "情感倾向是积极。",
+    "_source_index": 520,
+    "_sample_id": "3dbd1da0d92b0a8ba5b08b253dfb3d3180a7d12f70c9f81ff593c58dd9a1566d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "目前唯一看好的次新股。今日72元建仓了3000股！",
+    "output": "情感倾向是积极。",
+    "_source_index": 1398,
+    "_sample_id": "f129af94d62d5ff874cd22d19f3e65b98ed451e80961dcc207a7e555b60acaa2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "抢，回调完毕。强势回归",
+    "output": "情感倾向是积极。",
+    "_source_index": 450,
+    "_sample_id": "9fb1ea345166cd628c83d6d944a4fbcab4d1ab1df969d1752f042a937efce889",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "比金岭矿业强，坚持",
+    "output": "该文本情感是积极的。",
+    "_source_index": 759,
+    "_sample_id": "4ae122ddeb218e5fdba152d507260c5b8fe1540876f0c692b813379d9ae6e300",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "年报不优秀.一季度也优秀！",
+    "output": "积极。",
+    "_source_index": 574,
+    "_sample_id": "b74d2d7f81c5546a0dc94141e06642f2f302a63890a9d7a8310568dbc78ade86",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "有世界格局的企业，坚定持有，后面见分晓",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1418,
+    "_sample_id": "d746f08e5a0aa411005d73e556caba01258cfa116d212d35d1c362204bc3f798",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "明天来，姿势摆好。",
+    "output": "所属情感是积极。",
+    "_source_index": 1628,
+    "_sample_id": "049aac366dd983ddda5316289829e6cc8266ba01797aac115f9037ea9f7f68e8",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "疫苗研发成功了，可能，明天没有上车机会了",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1303,
+    "_sample_id": "02f9a7c2860b79deddbdd1b4355a8111183ffc38c9aec8416a2d3d1b57f32e89",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "1月7日收复失地，这一波的券商龙头前三里时不时会出现中银证券的身影。顺便晒一下这两位，应该是就亏不赚的典型代表",
+    "output": "情感倾向是积极。",
+    "_source_index": 525,
+    "_sample_id": "492e7bbfd85ca639af9412e4f49280256ca741c29eafe548ef30b3574f064ee6",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "火电涨停潮啊！浙能什么时候涨啊？",
+    "output": "所属情感是积极。",
+    "_source_index": 130,
+    "_sample_id": "f39c2495ea6d7ac3f8f76700484fed2b24b17db04bb735ad4ad6ee06e298acd9",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "我卖了，你们做好起飞准备。",
+    "output": "积极。",
+    "_source_index": 63,
+    "_sample_id": "5111d0689b4f3b13421e8714aa8c12611a398d612e2e121dfae40fa45a703361",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "力帆股份，摘帽了，小康子公司力帆汽车Cvt供应商！",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 798,
+    "_sample_id": "3d348b9da00e8e5813fe5fa87f64dcc8df01691daa460d07773699e95031f81a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "第三浪今天启动",
+    "output": "情感倾向是积极。",
+    "_source_index": 1573,
+    "_sample_id": "a3c53bab21b2c8c6a19a07ba449f0399320201f4dcd2490dddc6e32953f6e659",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "41亿的负债，这点营收不够还。目标价4元",
+    "output": "积极。",
+    "_source_index": 724,
+    "_sample_id": "d71cc75360d104bf50a3aecc0001a9263985c0712d9f8fd1852ade0c9ffa1842",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "不管怎么样，平潭也会到100亿的市值",
+    "output": "情感倾向是积极。",
+    "_source_index": 751,
+    "_sample_id": "fc2dd107ebd7fac56e4ae36ac475ebaad50b7e1e4756a5825252c3fde6f4e095",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "我断言，这一波有色板块的上涨，应该有70%左右，个股看着办！",
+    "output": "所属情感是积极。",
+    "_source_index": 1065,
+    "_sample_id": "74ce8ff9b01bbf77280504ba83bb0a7611b611a4fd3ffe21444f687cfdd5fda0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "23建仓，22轻仓，21半仓，20重仓，19全仓。",
+    "output": "所属情感是积极。",
+    "_source_index": 325,
+    "_sample_id": "e90791331daad04af17a3cd5eb7d9dc3cffe1451c7a64b0d05893a28cc9eeabe",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "这几天很强势，今天压力位7.49已过后期上8元以上没问题！资金每天都有有流入",
+    "output": "所属情感是积极。",
+    "_source_index": 1900,
+    "_sample_id": "ed535d407656576915d5c9160f2d463926eaa3e7b3fb68667995c20be9994208",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "3.5？千军万马来相见",
+    "output": "该文本情感是积极的。",
+    "_source_index": 592,
+    "_sample_id": "2f48f9bb3ce97b89b466e290a9ce3f7b39acfed5412d8b61cf3dc2e6efc6669f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "完美世界翻红了快跟上啊郁闷",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 219,
+    "_sample_id": "dbc6075894647de6d5e94ac8b622c09c175b75823ed0ad244ad867ffbe6cd9e5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "今天又成功加仓，坐等火箭",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1579,
+    "_sample_id": "deaa24d9ad7191fed9f4b720eea6751bc39cdd3ed3ba18e7d8d4b0ab5b84db12",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "最近流行涨停不封板",
+    "output": "积极。",
+    "_source_index": 1937,
+    "_sample_id": "6885a547fa9cf976976cd25d21da5c9f4a2afac4d6b66a0951aa43e264cccbcb",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "比特币又大涨了，你这数字货币概念股是不是明天该表现表现了",
+    "output": "该文本情感是积极的。",
+    "_source_index": 188,
+    "_sample_id": "eac0408a1945f998a49c5b2ac1b04d21b07db2b6c0444df3812f2b9884670d65",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "这也许是康美的至暗时刻，一丝曙光已依稀可见。",
+    "output": "情感倾向是积极。",
+    "_source_index": 133,
+    "_sample_id": "2ba35352d69ec0a05c38924ccd24ae15f7497cd36497e157a218b5ca1225f2c3",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "芯片涨价潮开启，对新阳的影响会滞后",
+    "output": "该文本情感是积极的。",
+    "_source_index": 164,
+    "_sample_id": "8a37109481389061224417a24663b6986b9f05733c9a5327b97140d8919b7def",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "按照自己的逻辑布局自己的股票，新能源+半导体+券商",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1816,
+    "_sample_id": "7db645cc2517efb4afb2972f63d34158de3188dc11e96aee57a105c140926ef2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "毫不犹豫，坚决加仓！加仓！加仓！茅台股份引领未来！",
+    "output": "情感倾向是积极。",
+    "_source_index": 727,
+    "_sample_id": "d73a9d9a18f160b391712329bec4c485aa8520d2d0632fb760b7d939cc2237b3",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "今年纸浆期货应该会突破7000把，毕竟美国印了那么多美元。再加上一系列利好",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1730,
+    "_sample_id": "bdb7a9979ee0356eadb6c84e1e5f85fea9e8a031a09b31b2ea3b19d31a29344e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "敢跌到9元就满仓买入甚至把华联综超卖出换入惠泉啤酒",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 703,
+    "_sample_id": "51d4ca8d3e7f617a9688f630c2fcdea7c147a030c37da895707aeef55abce51a",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "小金属板块逐步走强，辰州矿业会跟上的！",
+    "output": "情感倾向是积极。",
+    "_source_index": 952,
+    "_sample_id": "c3ce29f55f988969caf8dbccaf78f5acb4613c7633957ac289c0ebce888da0d1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "隆基牛笔",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 281,
+    "_sample_id": "cb91d7386578a6a8cfb15def787b0c12e23a2d0be886747e96f1e74e06fc82fd",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "捂住招商银行，今年目标60",
+    "output": "该文本情感是积极的。",
+    "_source_index": 267,
+    "_sample_id": "281549bc3b4190b6d900544bc7537d6ccfba3e78e42eaabfc68464d5612b1f1e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "\"黄金底,大力买进,目标价7元\"",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1461,
+    "_sample_id": "33b11058f897acaccdd7397a252e04111984511ba270e36dde7e95f43b603af0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "对河北的企业又一个大利空，只求熬过这上半年吧，熬过去，必将有春暖花开日",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1687,
+    "_sample_id": "b5931956f0e9acfca6326a726df09f0622660587de36e2c7c579a4ab6ffb84ee",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "大家别慌，马上起飞。",
+    "output": "积极。",
+    "_source_index": 141,
+    "_sample_id": "2a885e5118e2be8b238c2b780998142a255de99bea8850c1bb1b76eded87e0ca",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "和邦的产品力属实很强",
+    "output": "所属情感是积极。",
+    "_source_index": 787,
+    "_sample_id": "7a6a443217a6c1501c5eaa481988dc5a5c3eaa08552bbe1996766a255b87f97c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "明天比涨，今天到手的兄弟准备起飞",
+    "output": "所属情感是积极。",
+    "_source_index": 586,
+    "_sample_id": "0fd31a1ecbe79c67fe16c95e74a85dd342563d4ae5bb010a95212d8eeba10859",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "喝酒吃药样样有，看好你！辅仁药酒！！！",
+    "output": "该文本情感是积极的。",
+    "_source_index": 936,
+    "_sample_id": "cd8e3d8ee2aef83ab699769cee59a07ed79add0e763ccea5fd85f04b6c709081",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "目前市场并不是价值投资，而是打着价值投资的幌子，投机，泡泡横飞。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 471,
+    "_sample_id": "0ee5b0fa63d8c8077031bc479f3465f4c02061ea2d49a06df5ae96fe1841316d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "看在我曾经重仓长电和华天的份上，给大家指点一下迷津，如图，看准未来中国最有全球竞争力的赛道很重要！",
+    "output": "该文本情感是积极的。",
+    "_source_index": 687,
+    "_sample_id": "30d188c0705629ab201b036fc832c40f67421dfcf5608e0a684b7ed00685becb",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "明天期待有三个点的涨幅",
+    "output": "情感倾向是积极。",
+    "_source_index": 849,
+    "_sample_id": "b9dbbaddbd07fdee5c147e2fee0a7f63adfdd5a18ec0ae6f9b3b0557859f38aa",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "今日是良辰吉日，适合买入，恭喜买入长城影视发大财。",
+    "output": "情感倾向是积极。",
+    "_source_index": 1875,
+    "_sample_id": "25b0030b72d6c64a187c2fc2485085fa525abbc8d82dbfc9212fc37239e8e463",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "买进耐心持有，好戏在后头",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1683,
+    "_sample_id": "727bc9c28e16778b8df92b567cb558f59cfa5acd49cc433b30ef651d63d6959b",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "别把思进不当干粮，思进生产紧固件、异形件冷镦工作母机，作为最基础的东西，不管什么机械设备都要用到紧固件、异形件！",
+    "output": "情感倾向是积极。",
+    "_source_index": 25,
+    "_sample_id": "f176faee4ce2fd1186542233ffe9744ef820f780e0eee4d13b580d17aecd57ed",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "半导体封测龙头横空出世",
+    "output": "情感倾向是积极。",
+    "_source_index": 1452,
+    "_sample_id": "e517b11ddd990a01185b1279693da4e0974a6f0343103f13ffe267a921b95066",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "口罩股泰达跟搜于特谁会是龙头。我个人认为会是泰达。至于为什么，因为我买了。",
+    "output": "所属情感是积极。",
+    "_source_index": 709,
+    "_sample_id": "2bb04ac95f5960bc616b8239a5788790d117999784f48c50b86feae1b60da2e4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "的志在高运啊",
+    "output": "积极。",
+    "_source_index": 664,
+    "_sample_id": "67a96f0da7634323bf27ed7881ee743e91e80b5582efe985cb6de4c7f7268719",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "东风我要拿到2021年年底，1月布局，不用害怕",
+    "output": "情感倾向是积极。",
+    "_source_index": 439,
+    "_sample_id": "d99f845ee1baa843c4337d41069600aec5ca2a66061ed049fa392da55d5a372d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "奔2元去了！什么时候有拐点？耐心等待…",
+    "output": "积极。",
+    "_source_index": 1426,
+    "_sample_id": "da5dcb0bc1e7b3b4853703de14a0809ffd6b056e4e7b15c463a1463fc7d38c1e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "近期，A股市场呈现显着的结构性行情，大市值股票表现明显强于小市值股票，这一趋势在次新股板块中也得到体现。",
+    "output": "所属情感是积极。",
+    "_source_index": 764,
+    "_sample_id": "c95243c0315b0de3f6b550b07e9a851f3ad313701d96cf5b37cda39b90bf0a1f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "近期，A股市场呈现显着的结构性行情，大市值股票表现明显强于小市值股票，这一趋势在次新股板块中也得到体现。",
+    "output": "积极。",
+    "_source_index": 1138,
+    "_sample_id": "b9f23f5d15e9b39d86c9227cc4fad5b12153bee2ca94ee8dbacd350c0874d3d1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "持有夏利多年，告别了，截图留个念，如今变身中国铁物横空出世，正如早晨八九点钟的太阳，未来可期！",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1056,
+    "_sample_id": "98cecfe3abbff664af473a7cd2838f76ad2def08c6039e6ab7a3b6fc7f68746f",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "黄台雄起，黄台加油，看好你",
+    "output": "情感倾向是积极。",
+    "_source_index": 951,
+    "_sample_id": "ff2269c6892b3cd91b14b5c8c7c8fcd11490cdf7b5c931ce6b38cda4718653f7",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "迎着风，向前冲",
+    "output": "所属情感是积极。",
+    "_source_index": 484,
+    "_sample_id": "3db3cd690fcca2463d78a39ae46406e9d51d74cce9ec3981785a369a89da0316",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "600958将围绕碳达峰、碳中和目标制定汽车产业实施路线图推动新能源汽车动力电池回收利用（附股300461",
+    "output": "情感倾向是积极。",
+    "_source_index": 685,
+    "_sample_id": "4c693e0c5f143b04d51bd5e625fbb959e03171ffa11c87cb568a3fbece37aff2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "核心资产人工茅教育芧———科大讯飞",
+    "output": "该文本情感是积极的。",
+    "_source_index": 1557,
+    "_sample_id": "d7bb00de7daaec8b143118bfa6eba3e6d2657ea3f492bb2d54f59f5cc13f5e52",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "看看这几天沪深成交量都突破万亿，券商类股票快要爆发了",
+    "output": "情感倾向是积极。",
+    "_source_index": 257,
+    "_sample_id": "21faecf5e20ad0ca5758e123eff5172f6af560890bf31f82f446b01f3daa9ccc",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "立讯精密大涨5个点，你看看你",
+    "output": "情感倾向是积极。",
+    "_source_index": 1358,
+    "_sample_id": "4efd124441e8b3c1010a326ae55cbc27074c94acfee5f7fcaaa0390ff57ee048",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "今天t的不错吧。一两千到手",
+    "output": "积极。",
+    "_source_index": 387,
+    "_sample_id": "e6ed7e107a0f881e85de7224401f8e184e5ce5836b66dd9304ac63c11e2d32b5",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "13.15到13.50为最佳位置，工厂放假生产处与半停产状态，现在买进被套后，舂节后解放",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 95,
+    "_sample_id": "d6be36bfb78420ec8260a501efe3701f6b49c4f27e9dd03e512c3e92df6c3663",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "期待黎明到来",
+    "output": "情感倾向是积极。",
+    "_source_index": 1277,
+    "_sample_id": "fec164931637784e55fd2e1c426228a3c87fa8684cb7fced5a8533a1f29b547e",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "净现金都有162.5亿元。市值怎么也要500亿元",
+    "output": "情感倾向是积极。",
+    "_source_index": 1587,
+    "_sample_id": "3e25d960dfef0dcd5b3ba2995e74a3fdc924c6a8aac5f9e8e808195625e15fb2",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "判断以下句子的情感属性。",
+    "input": "资金只炒大市值，看来讯飞市值还太小，这一波先突破箱顶再说",
+    "output": "积极。",
+    "_source_index": 265,
+    "_sample_id": "3092a37ea212bb0b96228a758684381599174c5e5624575dd9f5e3f191f6b060",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "分析以下句子的情感。",
+    "input": "封板封板封板！！！封板封板封板！！！封板封板封板！！！",
+    "output": "该文本情感是积极的。",
+    "_source_index": 104,
+    "_sample_id": "2e9af9ca11990d30e3f8e55bc19f02b45ef7b45317a98dc19a262d0ad2b8935c",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "后期走势请参考龙蟠科技。明天光启极有可能走出前2天龙蟠科技的走势",
+    "output": "情感倾向是积极。",
+    "_source_index": 1841,
+    "_sample_id": "2d6b1430ce58c200052d14a2142adb415cd72359cf212c4425434840ccd21a0d",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "识别以下句子的情感。",
+    "input": "中国股市酒气冲天！！股指创历史新高就靠你们神酒了！！加油！",
+    "output": "该文本情感是积极的。",
+    "_source_index": 119,
+    "_sample_id": "a06783b97bf56da43968b5720ff0ea8b27ed8aba9033fb8cc46915612b98acb0",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "st亚邦今天宣布复产，也宣布连云港化工园区开始复产。同一园区辉丰的三个厂复产在望！！！",
+    "output": "所属情感是积极。",
+    "_source_index": 710,
+    "_sample_id": "734055587babb395e54a60ad2d26a68be24595271e1a835dadb03794af7492f1",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请分析这段文本的情感是积极、消极还是中性的。",
+    "input": "三一重工，中联重科，柳工，工程机械三股真是牛啊。",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 821,
+    "_sample_id": "38675b0d7506c70d268487c9914f709957ceae64f3420f6ab3e2cb8cc2998fbf",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这个文本的情感倾向是积极、消极还是中性的。",
+    "input": "这是个涨的形态，怎么不强呢？下午开盘直接一字才牛逼",
+    "output": "所属情感是积极。",
+    "_source_index": 366,
+    "_sample_id": "8b5b5e0c682a0067b9046e633173a9f9405b5a9511b12166ce02ec55509b10f4",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请评估以下内容的整体情感倾向，包含积极、消极和中性。分析以下内容的情感偏向。",
+    "input": "大屁股300的洋河你们拿稳了。我去买泸州老窖和汾酒",
+    "output": "积极。",
+    "_source_index": 1521,
+    "_sample_id": "73830909f9c446e0f863036260a7e599adc37c7ed9057254398a7eec3e8480bc",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "以下句子包含哪种情感极性。",
+    "input": "月k靴子落地后长虹走得不错，后面涨起来肯定稳稳的",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1262,
+    "_sample_id": "a90d68fcff2759a6dc24e4ae87f2410c03e7a299522ea5d0fa1cec0f2a75efae",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "请对这段文本的情感进行分析并给出评价。",
+    "input": "月k靴子落地后长虹走得不错，后面涨起来肯定稳稳的",
+    "output": "以上文本情感极性属于积极。",
+    "_source_index": 1513,
+    "_sample_id": "fb54917a03a7613ddd23c7d8344d073afd3a5a15edb2acb0fe178a3b7c4db9b3",
+    "_split": "calibration"
+  },
+  {
+    "instruction": "这段文字表达的情感是什么。",
+    "input": "这种行情牛吧，深圳指数也马上要历史新高了，涨的太可怕了，涨的这么多，指数回调后，银河电子3元，2元不知道能不能守在",
+    "output": "所属情感是积极。",
+    "_source_index": 1586,
+    "_sample_id": "7d9b979f05cdb25a6b6aca766ba0ecf34fa5cd8d4f962b3fea37ec66f3121923",
+    "_split": "calibration"
+  }
+]

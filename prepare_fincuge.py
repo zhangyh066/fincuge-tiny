@@ -14,6 +14,8 @@
 """
 
 import sys
+
+from runtime_config import ROOT
 sys.stdout.reconfigure(encoding="utf-8")
 
 import json
@@ -22,9 +24,9 @@ from collections import Counter
 
 import pandas as pd
 
-SRC_TRAIN = "D:/ai/data/candidates/fincuge_train.parquet"
-SRC_EVAL = "D:/ai/data/candidates/fincuge_eval.parquet"
-OUT_DIR = "D:/ai/data/fincuge"
+SRC_TRAIN = f"{ROOT}/data/candidates/fincuge_train.parquet"
+SRC_EVAL = f"{ROOT}/data/candidates/fincuge_eval.parquet"
+OUT_DIR = f"{ROOT}/data/fincuge"
 
 TASKS = {
     "FINFE": "emotion",

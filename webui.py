@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""本地网页版 agent：三个标签页分别对应情绪 / 新闻分类 / 主体抽取
+"""本地网页版 agent：情绪 / 新闻分类 / 主体抽取 / 批量任务四个标签页
 
 为什么用标准库：不引入 gradio/streamlit 这类大依赖，装起来快、坏起来少。
 模型只加载一次，页面通过 fetch 调本地接口。
@@ -29,12 +29,11 @@ H = None
 BATCH = None
 LOCK = threading.Lock()
 
-# 实体任务的事件类型：实体的训练指令里带事件类型，不给就是分布外输入。
-# 这些是从训练数据里挑的高频类型，页面下拉选，不用手打。
+# 下列事件类型均在训练指令中实际出现；“无”走通用抽取并强制人工核对。
 EVENT_TYPES = [
     "信批违规", "资金账户风险", "高管负面", "涉嫌非法集资", "涉嫌欺诈",
-    "实控人股东变更", "业绩下滑", "交易违规", "涉嫌传销", "非法吸收公众存款",
-    "不能履职", "数据泄露",
+    "实控人股东变更", "业绩下滑", "交易违规", "涉嫌传销", "重组失败",
+    "评级调整", "涉嫌违法", "财务造假", "不能履职",
 ]
 
 PAGE = r"""<!DOCTYPE html>
@@ -151,7 +150,7 @@ PAGE = r"""<!DOCTYPE html>
         <input type="text" id="ev-custom" placeholder="手填事件类型" style="display:none;width:190px">
         <button class="go" data-run="entity">抽取主体</button>
       </div>
-      <div class="row"><span class="hint">事件类型是模型的必需输入；没有适用类型时可选“无”，此时不执行抽取。</span></div>
+      <div class="row"><span class="hint">事件类型用于限定抽取范围；不属于上述类型（如正面新闻）时选“无”，将继续抽取一般事件主体；该分支未用通用指令训练，结果一律建议核对。</span></div>
       <div class="out" id="o-entity"></div>
     </div>
   </section>
@@ -197,7 +196,7 @@ const sel = document.getElementById('ev');
 const batchSel = document.getElementById('batch-event');
 function fillEvents(select){
   EVENTS.forEach(e => { const o=document.createElement('option'); o.value=e; o.textContent=e; select.appendChild(o); });
-  const noneOption=document.createElement('option'); noneOption.value='无'; noneOption.textContent='无（不适用/不确定）'; select.appendChild(noneOption);
+  const noneOption=document.createElement('option'); noneOption.value='无'; noneOption.textContent='无（不属于上述类型）'; select.appendChild(noneOption);
   const o=document.createElement('option'); o.value='__custom__'; o.textContent='其它（手填）'; select.appendChild(o);
 }
 fillEvents(sel);
@@ -225,9 +224,8 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt
 
 function render(host, d){
   const needsInput = d.status === 'need_input' || d.status === 'need_task';
-  const noEvent = d.status === 'no_event';
-  const cls = needsInput || noEvent || d.decision === 'hint' ? 'b-hint' : (d.decision === 'auto' ? 'b-auto' : 'b-abstain');
-  const label = noEvent ? '无适用事件' : (needsInput ? '需要补充' : ({auto:'有把握', hint:'建议核对', abstain:'拒答'}[d.decision] || d.decision));
+  const cls = needsInput || d.decision === 'hint' ? 'b-hint' : (d.decision === 'auto' ? 'b-auto' : 'b-abstain');
+  const label = needsInput ? '需要补充' : ({auto:'有把握', hint:'建议核对', abstain:'拒答'}[d.decision] || d.decision);
   let html = `<span class="badge ${cls}">${label}</span>`;
   html += `<div class="ans">${esc(d.answer)}</div>`;
   html += `<div class="meta">置信 ${(d.confidence*100).toFixed(0)}% · ${d.latency_ms} ms · 任务 ${d.task}</div>`;
@@ -507,10 +505,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=7860)
+    ap.add_argument("--device", default="auto", help="auto / cpu / cuda:0 / mps")
     args = ap.parse_args()
 
     print("[1/2] 加载模型（约 15 秒）…")
-    H = Harness()
+    H = Harness(device=args.device)
     BATCH = BatchManager(H, LOCK)
     print(f"[2/2] 服务已启动：http://{args.host}:{args.port}")
     print(f"      批量结果保存：{BATCH.results_root}")

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """微小模型 agent · harness 第一版（技能层 + 路由 + 校验 + 三档判定 + 单行日志）
 
-对应设计文档 D:/ai/AGENT_HARNESS.md 的 §2~§10：
+对应设计文档 AGENT_HARNESS.md 的 §2~§10：
     [1] 前置清洗 → [2] 路由（先只做 L1 规则）→ [3] 技能执行 → [4] 校验
     → [5] 三档判定 → [6] 输出 + 一行结构化日志
 
@@ -27,38 +27,36 @@ import time
 import uuid
 from collections import Counter
 
-sys.stdout.reconfigure(encoding="utf-8")
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
-from prompt_util import build_user_text      # 提示词唯一真源
+from prompt_util import GENERIC_ENTITY_INSTRUCTION, PROMPT_VERSION, build_user_text
 from restricted_softmax import score_label_choices
-from train_sft import extract_entity, entity_match   # 判定唯一真源
+from train_sft import extract_entity, entity_match
+from eval_protocol import (adapter_identity, cache_identity, evaluation_cache_path,
+                           evaluation_file, load_evaluation_cache, model_identity,
+                           restore_results, sample_id, write_json)
+from runtime_config import (DEFAULT_MODEL, LOG_DIR, ROOT, emotion_token_ids,
+                            model_dtype, resolve_device, resolve_path)
 
-BASE = os.environ.get("QWEN_MODEL") or ("D:/ai/models/Qwen3-0.6B" if os.path.isdir("D:/ai/models/Qwen3-0.6B") else "Qwen/Qwen3-0.6B")
-TRACE = "D:/ai/logs/harness_trace.jsonl"
+BASE = DEFAULT_MODEL
+TRACE = os.path.join(LOG_DIR, "harness_trace.jsonl")
+HERE = ROOT
 
-# 输入长度上限：超过就截断并打 flag（训练数据 P99 只有 201 token，
-# 真实新闻可能长得多，静默超长会直接掉准确率）
-MAX_INPUT_TOKENS = 448
-
-# 自一致性投票：实体任务专用。低置信时在贪婪解之外再独立采样 3 次。
-# 200 条实测：阈值 0.88 → 触发 33%、89.0%→91.0%；触发请求的生成次数为 4 次。
-# 阈值 0.89 触发 52% 但收益一样，所以取 0.88。
+# 历史 200 条为 +2.0pp（p=0.21875）；去污染复评 609 条则为 -1.81pp（p=0.0127）。
+# 默认禁用投票；enable_voting=True 仅供显式实验，投票结果最高只能 hint。
 VOTE_IF_BELOW = 0.88
 VOTE_K = 3
 VOTE_TEMP = 0.7
 VOTE_TOP_P = 0.9
-PROMPT_VERSION = "build_user_text_v1"
-
-HERE = os.path.dirname(os.path.abspath(__file__))
 
 # adapter 优先用仓库内的 weights/，clone 下来就能跑；找不到再退回本地训练产物
 ADAPTER_FALLBACK = {
-    "emotion": ["out/adapter-emotion-vb", "out/adapter-emotion-16k"],
+    "emotion": ["out/adapter-emotion", "out/adapter-emotion-vb", "out/adapter-emotion-16k"],
     "newscat": ["out/adapter-newscat"],
     "entity": ["out/adapter-entity"],
 }
@@ -67,8 +65,10 @@ ADAPTER_FALLBACK = {
 def resolve_adapter(task, primary):
     for c in [primary] + ADAPTER_FALLBACK.get(task, []):
         p = c if os.path.isabs(c) else os.path.join(HERE, c)
-        if os.path.exists(os.path.join(p, "adapter_config.json")):
-            return p
+        if (os.path.isfile(os.path.join(p, "adapter_config.json")) and
+                any(os.path.isfile(os.path.join(p, name))
+                    for name in ("adapter_model.safetensors", "adapter_model.bin"))):
+            return os.path.normpath(p)
     return primary
 
 
@@ -82,14 +82,8 @@ def adapter_version(path):
             digest.update(chunk)
     return digest.hexdigest()[:16]
 
-EVAL_FILES = {
-    "emotion": "D:/ai/data/fincuge/emotion_eval.json",
-    "newscat": "D:/ai/data/fincuge/newscat7_eval.json",
-    "entity": "D:/ai/data/fincuge/entity_eval.json",
-}
+EVAL_FILES = {task: evaluation_file(task, "calibration") for task in ("emotion", "newscat", "entity")}
 
-# ── 情绪：受限 softmax 要读的 token id（与 eval_verbalizer.py 完全一致）──
-TOK_POS, TOK_NEG, TOK_ZHONG, TOK_XING = 99666, 114217, 15946, 33071
 EMOTION_LABELS = ["积极", "消极", "中性"]
 
 # ── 新闻：七分类的别名表（与 eval_multi.py 完全一致）──
@@ -104,36 +98,31 @@ NEWS_ALIAS = {
     "其它": ["其它", "其他"],
 }
 
-# ── 每个技能的配置。instruction 从训练数据里取最常见的那一条，逐字节固定 ──
-#   情绪训练集有 9 种指令（每种约 1800 条），取最常见的；
-#   新闻只有 1 种指令，直接用；
-#   实体有 121 种、且都带「事件类型」——真实使用时必须由用户提供，否则在推理前返回 need_input。
-#   配置里的通用 instruction 只供已有评估行等内部路径使用，不作为线上缺参兜底。
+# 默认不接受自动通过；只有 calibration.json 与当前 adapter 权重匹配时才启用阈值。
+# train_seq_len 对齐各任务训练长度，截断在实际 chat 模板编码后计算，不再共用 448。
 SKILLS = {
     "emotion": {
         "adapter": "weights/emotion",
         "mode": "restricted",
         "instruction": "判断以下句子的情感属性。",
-        # 实测（2,020 条）：≥0.90 覆盖 37.0%、该档 94.3%；≥0.95 覆盖 21.7%、95.7%。
-        # 没有哪一档能同时满足「95% 准确 + 30% 覆盖」，取 0.90 作为折中。
-        "hi": 0.90, "lo": 0.50, "calibrated": True,
+        "train_seq_len": 128, "reserved_output_tokens": 4,
+        "hi": 1.01, "lo": 0.0, "calibrated": False,
     },
     "newscat": {
         "adapter": "weights/newscat",
         "mode": "restricted",
-        "max_new": 16,  # 保留给生成式对照实验
+        "max_new": 16,
         "instruction": "针对以下新闻进行分类，类别包括：公司、新冠、经济、行业、大盘、政策、其它。请直接回答类别名称。",
-        # 全量 884 条：准确率 89.7%、平均 580ms；≥0.96 覆盖 35.4%、该档准确率 99.0%。
-        # <0.50 的 58 条准确率 67.2%，不设低置信硬拒答线；换模型/数据后需重新标定。
-        "hi": 0.96, "lo": 0.0, "calibrated": True,
+        "train_seq_len": 512, "reserved_output_tokens": 16,
+        "hi": 1.01, "lo": 0.0, "calibrated": False,
     },
     "entity": {
         "adapter": "weights/entity",
         "mode": "generate",
         "max_new": 24,
-        "instruction": "分析以下新闻，抽取相关事件的主体信息。",
-        # 实测（1,464 条）：≥0.89 覆盖 38.7%、该档 95.1%；<0.79 只剩 1.4% 样本、准确率 5.0%。
-        "hi": 0.89, "lo": 0.79, "calibrated": True,
+        "instruction": GENERIC_ENTITY_INSTRUCTION,
+        "train_seq_len": 320, "reserved_output_tokens": 24,
+        "hi": 1.01, "lo": 0.0, "calibrated": False,
     },
 }
 
@@ -189,15 +178,17 @@ def parse_news(text):
 
 
 class Harness:
-    def __init__(self, device="cuda:0", verbose=True):
-        self.dev = device
+    def __init__(self, device="auto", verbose=True, enable_voting=False):
+        self.dev = resolve_device(device)
+        self.enable_voting = enable_voting
         self.tok = AutoTokenizer.from_pretrained(BASE, trust_remote_code=True)
         self.tok.pad_token = self.tok.eos_token
         self.tok.padding_side = "left"
+        self.tok_pos, self.tok_neg, self.tok_zhong, self.tok_xing = emotion_token_ids(self.tok)
         base = AutoModelForCausalLM.from_pretrained(
-            BASE, dtype=torch.float16, device_map={"": device}, trust_remote_code=True
+            BASE, dtype=model_dtype(self.dev), device_map={"": self.dev}, trust_remote_code=True
         )
-        # 三个 adapter 全部挂上（LoRA 权重每个约 20MB，4GB 卡装得下），按请求切换
+        # 三个 adapter 共用一份基座，每份 LoRA 约 20MB。
         names = list(SKILLS)
         self.paths = {n: resolve_adapter(n, SKILLS[n]["adapter"]) for n in names}
         self.versions = {n: adapter_version(self.paths[n]) for n in names}
@@ -208,10 +199,26 @@ class Harness:
         self.model.eval()
         self.has_think = "enable_thinking" in (self.tok.chat_template or "")
         self._cur = None
+        calibration_path = os.path.join(ROOT, "calibration.json")
+        self.calibration = {}
+        if os.path.isfile(calibration_path):
+            with open(calibration_path, encoding="utf-8") as f:
+                self.calibration = json.load(f).get("tasks", {})
         if verbose:
-            print(f"[harness] 已挂载 adapter: {names}  设备 {device}")
+            calibrated = [n for n in names if self._skill_config(n)["calibrated"]]
+            print(f"[harness] 已挂载 adapter: {names}  设备 {self.dev}  已标定 {calibrated}")
 
     # ---------- 内部工具 ----------
+    def _skill_config(self, task):
+        cfg = dict(SKILLS[task])
+        calibrated = getattr(self, "calibration", {}).get(task)
+        versions = getattr(self, "versions", {})
+        if calibrated and calibrated.get("adapter_version") == versions.get(task):
+            cfg.update({key: calibrated[key] for key in ("hi", "lo", "calibrated")})
+        else:
+            cfg["calibrated"] = False
+        return cfg
+
     def _use(self, task):
         if self._cur != task:
             self.model.set_adapter(task)
@@ -225,16 +232,34 @@ class Harness:
         enc = self.tok.apply_chat_template(msgs, **kw)
         return enc["input_ids"].to(self.dev)
 
-    def _emotion(self, row):
-        """受限 softmax：一次前向读出 P(积极)/P(消极)/P(中)，末尾接"中"读 P(性|中)"""
+    def _fit_to_training_length(self, row, cfg):
         ids = self._encode(row)
-        extra = torch.full((1, 1), TOK_ZHONG, device=self.dev, dtype=ids.dtype)
+        budget = cfg["train_seq_len"] - cfg["reserved_output_tokens"]
+        excess = ids.shape[1] - budget
+        if excess <= 0:
+            return row, False
+        tokens = self.tok.encode(str(row.get("input", "")), add_special_tokens=False)
+        if not tokens:
+            return row, False
+        keep = max(1, len(tokens) - excess)
+        tokens = tokens[:keep]
+        while len(tokens) > 1:
+            fitted = {**row, "input": self.tok.decode(tokens, skip_special_tokens=True)}
+            if self._encode(fitted).shape[1] <= budget:
+                return fitted, True
+            tokens = tokens[:-1]
+        return {**row, "input": self.tok.decode(tokens, skip_special_tokens=True)}, True
+
+    def _emotion(self, row):
+        """一次前向计算完整标签概率；token id 来自当前分词器。"""
+        ids = self._encode(row)
+        extra = torch.full((1, 1), self.tok_zhong, device=self.dev, dtype=ids.dtype)
         ids1 = torch.cat([ids, extra], dim=1)
         out = self.model(input_ids=ids1)
         p1 = torch.softmax(out.logits[0, -2, :].float(), dim=-1)
         p2 = torch.softmax(out.logits[0, -1, :].float(), dim=-1)
-        p_pos, p_neg = p1[TOK_POS].item(), p1[TOK_NEG].item()
-        p_neu = p1[TOK_ZHONG].item() * p2[TOK_XING].item()
+        p_pos, p_neg = p1[self.tok_pos].item(), p1[self.tok_neg].item()
+        p_neu = p1[self.tok_zhong].item() * p2[self.tok_xing].item()
         total = p_pos + p_neg + p_neu
         if total <= 0:
             return "中性", 1 / 3, {}
@@ -275,7 +300,11 @@ class Harness:
         """在贪婪解之外采样 k 次，返回获选实体及其对应的原始输出和票明细。"""
         k = k or VOTE_K
         texts, ents = [], []
-        for _ in range(k):
+        seed = int(hashlib.sha256(build_user_text(row).encode("utf-8")).hexdigest()[:8], 16)
+        for sample_index in range(k):
+            torch.manual_seed(seed + sample_index)
+            if str(getattr(self, "dev", "cpu")).startswith("cuda"):
+                torch.cuda.manual_seed_all(seed + sample_index)
             ids = self._encode(row)
             out = self.model.generate(
                 ids, max_new_tokens=max_new, do_sample=True,
@@ -298,7 +327,7 @@ class Harness:
     # 拦截项（必须拒答）：答案根本不成立
     # 提醒项（不拒答，但把 auto 降级成 hint）：可能有瑕疵，值得人看一眼
     BLOCKING = {"label_illegal", "entity_empty", "entity_not_in_text"}
-    DOWNGRADE = {"format_multiline", "entity_length", "entity_punct", "entity_multiple"}
+    DOWNGRADE = {"format_multiline", "entity_length", "entity_punct", "entity_multiple", "input_truncated"}
 
     def _validate(self, task, answer, row, raw):
         """[4] 硬规则校验。返回 (ok, flags)"""
@@ -342,11 +371,6 @@ class Harness:
             if not body:
                 return self._reject("empty_input", t0, None, 0.0, "输入为空",
                                     missing=["text"], body=body)
-            n_tok = len(self.tok.encode(body, add_special_tokens=False))
-            if n_tok > MAX_INPUT_TOKENS:
-                ids = self.tok.encode(body, add_special_tokens=False)[:MAX_INPUT_TOKENS]
-                body = self.tok.decode(ids, skip_special_tokens=True)
-                truncated = True
             if task_hint:
                 task, rconf, reason = task_hint, 1.0, "上游指定任务"
                 task_source = "task_hint"
@@ -358,21 +382,22 @@ class Harness:
                 return self._reject("no_route", t0, None, 0.0,
                                     "看不出你想做哪件事（情绪/新闻分类/抽主体），请说明",
                                     status="need_task", missing=["task"], body=body)
-            cfg = SKILLS[task]
+            cfg = self._skill_config(task)
             if instruction:
                 ins = instruction
                 instruction_source = "manual"
             elif task == "entity":
                 event_type = clean_input(event_type)
-                if event_type == "无":
-                    return self._reject("no_applicable_event", t0, task, 0.0, "无",
-                                        status="no_event", body=body)
                 if not event_type:
                     return self._reject("missing_event_type", t0, task, 0.0,
-                                        "请先指定事件类型，例如信批违规或涉嫌非法集资",
+                                        "请先指定事件类型；不属于预定义类型时请选择“无”",
                                         missing=["event_type"], body=body)
-                ins = f"分析以下新闻，抽取{event_type}事件相关的主体信息。"
-                instruction_source = "event_type"
+                if event_type == "无":
+                    ins = cfg["instruction"]
+                    instruction_source = "generic_no_event"
+                else:
+                    ins = f"分析以下新闻，抽取{event_type}事件相关的主体信息。"
+                    instruction_source = "event_type"
             else:
                 ins = cfg["instruction"]
                 instruction_source = "skill_default"
@@ -384,7 +409,9 @@ class Harness:
             task_source = "evaluation"
             instruction_source = "evaluation"
 
-        cfg = SKILLS[task]
+        cfg = self._skill_config(task)
+        row, truncated = self._fit_to_training_length(row, cfg)
+        body = str(row.get("input", ""))
         voted = False
         vote_detail = None
         token_confidence = None
@@ -411,7 +438,7 @@ class Harness:
                         pred = raw[:10]
                 else:
                     pred = extract_entity(raw)
-                    if conf < VOTE_IF_BELOW:
+                    if getattr(self, "enable_voting", False) and conf < VOTE_IF_BELOW:
                         vote_detail = {
                             "triggered": True,
                             "greedy_entity": pred,
@@ -434,6 +461,8 @@ class Harness:
             flags.append("vote_triggered")
         if voted:
             flags.append("voted")
+        if instruction_source == "generic_no_event":
+            flags.append("general_event_ood")
         if truncated:
             flags.append("input_truncated")
         if not cfg["calibrated"]:
@@ -442,6 +471,8 @@ class Harness:
         # 投票一致度和新概率口径未完成独立标定时，最高只给 hint。
         if not ok:
             decision, decision_reason = "abstain", "validation_failed"
+        elif instruction_source == "generic_no_event":
+            decision, decision_reason = "hint", "general_event_ood"
         elif voted:
             if conf >= 0.66:
                 decision, decision_reason = "hint", "vote_agreement_uncalibrated"
@@ -528,60 +559,31 @@ class Harness:
                "base_model": BASE,
                **res}
         try:
+            os.makedirs(os.path.dirname(TRACE), exist_ok=True)
             with open(TRACE, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        except Exception:
-            pass
+        except OSError as exc:
+            print(f"[harness] 日志写入失败: {exc}", file=sys.stderr)
 
 
 # ============================================================
 # 自检：harness 的输出必须和已有评估脚本逐条一致
 # ============================================================
-def selftest(n=50):
-    def load(p):
-        rows = []
-        with open(p, encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line:
-                    rows.append(json.loads(line))
-        return {r["i"]: r for r in rows}
-
-    h = Harness()
-    print(f"\n{'='*62}\n  自检：每个任务前 {n} 条，与已有评估缓存逐条比对\n{'='*62}")
-
-    # 情绪：对 eval_verbalizer 的缓存
-    ev = json.load(open("D:/ai/data/fincuge/emotion_eval.json", encoding="utf-8"))
-    cache = load("D:/ai/logs/eval_vb_cache_adapter-emotion-vb.jsonl")
-    same = tot = 0
-    for i, r in enumerate(ev[:n]):
-        res = h.answer(row=r, task_hint="emotion")
-        ref = cache.get(str(i)) or cache.get(i)
-        tot += 1
-        if ref and res["answer"] == ref["pred"]:
-            same += 1
-    print(f"  情绪   : {same}/{tot} 与缓存一致")
-
-    # 新闻：没有逐条缓存，只报准确率
-    nw = json.load(open("D:/ai/data/fincuge/newscat7_eval.json", encoding="utf-8"))
-    right = 0
-    for r in nw[:n]:
-        res = h.answer(row=r, task_hint="newscat")
-        gold = parse_news(r.get("output", ""))
-        right += int(res["answer"] == gold)
-    print(f"  新闻   : {right}/{n} 正确（{right/n:.1%}）")
-
-    # 实体：对 eval_entity 的缓存
-    en = json.load(open("D:/ai/data/fincuge/entity_eval.json", encoding="utf-8"))
-    cache2 = load("D:/ai/logs/eval_entity_cache_adapter-entity.jsonl")
-    same = tot = 0
-    for i, r in enumerate(en[:n]):
-        res = h.answer(row=r, task_hint="entity")
-        ref = cache2.get(str(i)) or cache2.get(i)
-        tot += 1
-        if ref and res["answer"] == ref["pred"]:
-            same += 1
-    print(f"  实体   : {same}/{tot} 与缓存一致")
+def selftest(n=50, device="auto"):
+    h = Harness(device=device)
+    print(f"\n{'='*62}\n  去污染复评集 smoke：每任务前 {n} 条（不是全量指标）\n{'='*62}")
+    for task in ("emotion", "newscat", "entity"):
+        with open(evaluation_file(task, "test"), encoding="utf-8") as f:
+            rows = json.load(f)[:n]
+        results = [h.answer(row=row, task_hint=task) for row in rows]
+        completed = [r for r in results if r["status"] == "completed"]
+        correct = sum(
+            r["answer"] != "我不确定" and entity_match(r["answer"], gold_of(task, row))[0]
+            if task == "entity" else r["answer"] == gold_of(task, row)
+            for r, row in zip(results, rows)
+        )
+        print(f"  {task}: {correct}/{len(rows)}；完成 {len(completed)}；"
+              f"自动 {sum(r['decision'] == 'auto' for r in results)}")
 
 
 EMOTION_ALIAS = {
@@ -604,74 +606,80 @@ def gold_of(task, row):
     return extract_entity(out)
 
 
-def calibrate(task, limit=0):
-    """[第 2 步] 阈值标定：把每条样本的「置信度 + 对错」落盘
-
-    为什么需要：现在新闻/实体的 θ_hi=0.9、θ_lo=0.6 是拍脑袋的，没有数据支撑。
-    做法：跑一遍整个评估集，记 (conf, 对错)，然后画覆盖率-准确率曲线定阈值。
-
-    带断点续跑（agent 命令通道约 9 分钟被掐，实体 1,464 条要分几段）。
-    """
-    path = f"D:/ai/logs/harness_calib_{task}.jsonl"
-    done = {}
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    rec = json.loads(line)
-                except Exception:
-                    continue
-                done[rec["i"]] = rec
-
-    rows = json.load(open(EVAL_FILES[task], encoding="utf-8"))
-    if limit:
+def calibrate(task, limit=0, eval_path=None, device="auto", output=""):
+    """生成 calibration 预测缓存；阈值选择由 calibrate.py 独立完成。"""
+    eval_path = resolve_path(eval_path or EVAL_FILES[task])
+    with open(eval_path, encoding="utf-8") as f:
+        rows = json.load(f)
+    if limit > 0:
         rows = rows[:limit]
-    h = Harness(verbose=True)
+    if not rows:
+        raise ValueError("标定数据为空")
+    h = Harness(device=device, verbose=True)
     h._use(task)
-    print(f"  [标定 {task}] 共 {len(rows)} 条，已有 {len(done)} 条，继续…")
+    adapter = h.paths[task]
+    methods = {
+        "emotion": "emotion_verbalizer_v2",
+        "newscat": "newscat_restricted_v2",
+        "entity": "entity_event_v2",
+    }
+    method = f"{methods[task]}:{PROMPT_VERSION}:{h.dev}:{model_dtype(h.dev)}"
+    cache_id = cache_identity(rows, BASE, adapter, method)
+    kind = {"emotion": "eval_vb_v2", "newscat": "eval_newscat_v2", "entity": "eval_entity_v2"}[task]
+    path = evaluation_cache_path(kind, adapter, cache_id)
+    cached = load_evaluation_cache(path, rows, cache_id)
+    results = restore_results(rows, cached)
+    print(f"  [标定 {task}] 共 {len(rows)} 条，已有 {len(cached)} 条")
 
-    f = open(path, "a", encoding="utf-8")
-    n = len(done)
-    right = sum(1 for r in done.values() if r["ok"])
     t0 = time.time()
-    for i, row in enumerate(rows):
-        if i in done:
-            continue
-        with torch.inference_mode():
+    with open(path, "a", encoding="utf-8") as f, torch.inference_mode():
+        for i, row in enumerate(rows):
+            if results[i] is not None:
+                continue
             if task == "emotion":
-                pred, conf, _ = h._emotion(row)
+                pred, conf, probs = h._emotion(row)
             elif task == "newscat":
-                raw, conf = h._generate(row, SKILLS["newscat"]["max_new"])
-                pred = parse_news(raw) or raw[:10]
+                pred, conf, probs = h._newscat(row)
             else:
-                raw, conf = h._generate(row, SKILLS["entity"]["max_new"])
+                raw, conf = h._generate(row, SKILLS[task]["max_new"])
                 pred = extract_entity(raw)
-        gold = gold_of(task, row)
-        if task == "entity":
-            ok, _ = entity_match(pred, gold)
-        else:
-            ok = (pred == gold)
-        f.write(json.dumps({"i": i, "gold": gold, "pred": pred,
-                            "conf": float(conf), "ok": bool(ok)}, ensure_ascii=False) + "\n")
-        n += 1
-        right += int(bool(ok))
-        if n % 50 == 0:
+                probs = None
+            gold = gold_of(task, row)
+            ok = entity_match(pred, gold)[0] if task == "entity" else pred == gold
+            record = {
+                "i": i, "sample_id": sample_id(row), "cache_id": cache_id,
+                "gold": gold, "pred": pred, "conf": float(conf), "ok": bool(ok),
+                "probs": probs, "input": row.get("input", ""),
+            }
+            results[i] = record
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
             f.flush()
-            print(f"    {n}/{len(rows)}  准确率 {right/n:.1%}  {time.time()-t0:.0f}s")
-    f.close()
-    print(f"  [标定 {task}] 完成 {n} 条，整体准确率 {right/max(1,n):.1%} → {path}")
+            done = sum(r is not None for r in results)
+            if done % 50 == 0 or done == len(rows):
+                right = sum(r["ok"] for r in results if r)
+                print(f"    {done}/{len(rows)}  准确率 {right/done:.1%}  {time.time()-t0:.0f}s")
+    if any(r is None for r in results):
+        print(f"仅完成 {sum(r is not None for r in results)}/{len(rows)} 条")
+        return
+    split = rows[0].get("_split", "custom") if len({r.get("_split") for r in rows}) == 1 else "custom"
+    summary = {
+        "task": task, "method": method, "n": len(rows),
+        "accuracy": sum(r["ok"] for r in results) / len(rows),
+        "dataset_split": split, "eval_file": eval_path, "cache_id": cache_id,
+        "model": model_identity(BASE), "adapter": adapter_identity(adapter), "device": h.dev,
+    }
+    output = output or os.path.join("logs", f"eval_{task}_{split}_{cache_id[:16]}.json")
+    result_path = write_json(output, {"summary": summary, "results": results})
+    print(f"  [标定 {task}] 完成 {len(rows)} 条，准确率 {summary['accuracy']:.1%} → {result_path}")
 
 
-def chat():
+def chat(device="auto"):
     """交互模式：一行一行地喂文本，看它判成什么任务、答什么、有多大把握
 
-    为什么实体任务要追问事件类型：实体的训练指令里带事件类型（121 种），
-    不给事件类型等于分布外输入，模型会答到原文之外去——这是我们实测过的坑。
+    事件类型用于限定抽取范围；选择“无”会执行通用主体抽取，但因该指令未训练，
+    必须标记 general_event_ood 并建议人工核对。
     """
-    h = Harness()
+    h = Harness(device=device)
     print("\n输入一段文本回车即可。命令：")
     print("  :task emotion|newscat|entity|auto   锁定或解除任务")
     print("  :instr <一句话>                     手动指定指令（一般不用）")
@@ -708,7 +716,7 @@ def chat():
         else:
             guess = task
         if guess == "entity" and not use_instr:
-            event_type = input("  这是哪类事件？（如 信批违规 / 涉嫌非法集资 / 资金账户风险 / 高管负面，必填）> ").strip()
+            event_type = input("  事件类型（如 信批违规 / 涉嫌非法集资；不属于预定义类型填“无”，结果建议核对）> ").strip()
 
         r = h.answer(line, task_hint=task, instruction=use_instr, event_type=event_type)
         print(f"  状态 {r['status']}   任务 {r['task']}   答案 {r['answer']!r}   "
@@ -727,6 +735,9 @@ def main():
     ap.add_argument("--instruction", default=None)
     ap.add_argument("--event-type", default=None, help="实体任务的事件类型；与 --instruction 二选一")
     ap.add_argument("--route-text", default=None, help="只用于路由的意图文本，不进入模型正文")
+    ap.add_argument("--device", default="auto", help="auto / cpu / cuda:0 / mps")
+    ap.add_argument("--eval-file", default=None, help="标定输入，默认去污染 calibration 集")
+    ap.add_argument("--output", default="", help="标定结果 JSON 输出路径")
     ap.add_argument("--chat", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--calibrate", default=None, choices=list(SKILLS))
@@ -735,19 +746,19 @@ def main():
     args = ap.parse_args()
 
     if args.chat:
-        chat()
+        chat(args.device)
         return
     if args.calibrate:
-        calibrate(args.calibrate, args.limit)
+        calibrate(args.calibrate, args.limit, args.eval_file, args.device, args.output)
         return
     if args.selftest:
-        selftest(args.n)
+        selftest(args.n, args.device)
         return
     if not args.text:
         print("用法: python harness.py \"你的文本\" [--task emotion|newscat|entity] [--event-type 事件类型]")
         return
 
-    h = Harness()
+    h = Harness(device=args.device)
     res = h.answer(args.text, task_hint=args.task, instruction=args.instruction,
                    event_type=args.event_type, route_text=args.route_text)
     print(json.dumps(res, ensure_ascii=False, indent=2))

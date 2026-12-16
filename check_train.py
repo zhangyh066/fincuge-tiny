@@ -13,6 +13,8 @@
 import os
 import sys
 
+from runtime_config import ROOT, DEFAULT_MODEL
+
 sys.stdout.reconfigure(encoding="utf-8")
 
 import argparse
@@ -24,8 +26,8 @@ import torch
 import train_sft as T
 from prompt_util import build_user_text
 
-DATA = "D:/ai/data/fincuge/emotion_train.json"
-TOK_PATH = "D:/ai/models/Qwen3-0.6B"
+DATA = f"{ROOT}/data/fincuge/emotion_train.json"
+TOK_PATH = DEFAULT_MODEL
 
 
 def get_tok():
@@ -131,7 +133,7 @@ def part_gpu(args):
     print("  二、真训几步，看 loss 会不会降")
     print("=" * 66)
     tok = get_tok()
-    model, tok = T.load_model(T.__dict__.get("MODEL", "D:/ai/models/Qwen3-0.6B"), "all", 8)
+    model, tok = T.load_model(T.__dict__.get("MODEL", DEFAULT_MODEL), "all", 8)
 
     ds = T.SFTDataset(tok, 64, 256, args.data_path, val_ratio=0.0, val_words=[])
     # 故意只用 16 条反复训：样本固定，loss 必须一路降。降不下去说明反向传播有问题。

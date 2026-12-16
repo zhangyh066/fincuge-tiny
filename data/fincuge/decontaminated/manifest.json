@@ -1,0 +1,96 @@
+{
+  "protocol": "decontaminated_v1",
+  "seed": 20261216,
+  "normalization": "str(input).strip()",
+  "calibration_use": "只用于阈值选择；不得作为最终独立结果",
+  "test_use": "去污染复评；历史上参与过模型选择，不等同全新外部盲测",
+  "tasks": {
+    "emotion": {
+      "evaluation_rows": 2020,
+      "train_overlap_rows_removed": 1097,
+      "ambiguous_texts_removed": 9,
+      "invalid_gold_rows_removed": 0,
+      "duplicate_rows_removed": 1,
+      "clean_unique_texts": 845,
+      "clean_rows": 904,
+      "calibration_rows": 456,
+      "test_rows": 448,
+      "calibration_labels": {
+        "中性": 91,
+        "消极": 73,
+        "积极": 292
+      },
+      "test_labels": {
+        "中性": 89,
+        "消极": 74,
+        "积极": 285
+      },
+      "sources": [
+        "data/fincuge/emotion_train.json",
+        "data/fincuge/emotion_vb_train.json",
+        "data/fincuge/emotion_eval.json"
+      ],
+      "source_sha256": {
+        "emotion_train.json": "56dce3afcb053a242239a9b3230e66c94ff747052c0b967220f28b7c30d9ab2f",
+        "emotion_vb_train.json": "4a72082c97390e828fed2ad7eba1f600bde4a2d76df2307c6c38219168d94594",
+        "emotion_eval.json": "ea0cf1fbcb59625e62811b741e6e55831187727cfd5eb8f103687d3f49b88ef0"
+      }
+    },
+    "newscat": {
+      "evaluation_rows": 884,
+      "train_overlap_rows_removed": 8,
+      "ambiguous_texts_removed": 0,
+      "invalid_gold_rows_removed": 0,
+      "duplicate_rows_removed": 4,
+      "clean_unique_texts": 872,
+      "clean_rows": 872,
+      "calibration_rows": 438,
+      "test_rows": 434,
+      "calibration_labels": {
+        "公司": 143,
+        "其它": 67,
+        "大盘": 37,
+        "政策": 24,
+        "新冠": 67,
+        "经济": 67,
+        "行业": 33
+      },
+      "test_labels": {
+        "公司": 143,
+        "其它": 67,
+        "大盘": 36,
+        "政策": 23,
+        "新冠": 66,
+        "经济": 66,
+        "行业": 33
+      },
+      "sources": [
+        "data/fincuge/newscat7_train.json",
+        "data/fincuge/newscat7_eval.json"
+      ],
+      "source_sha256": {
+        "newscat7_train.json": "0c8e09c6da3f8e2ebd2105f93d5c23c6579874f65252e274bf47165eda4b3c28",
+        "newscat7_eval.json": "047981ea768e3cffd12b39b7601a10036e5dd631b5bcb9ea830e4f4ec628807f"
+      }
+    },
+    "entity": {
+      "evaluation_rows": 1464,
+      "train_overlap_rows_removed": 241,
+      "ambiguous_texts_removed": 1,
+      "invalid_gold_rows_removed": 0,
+      "duplicate_rows_removed": 0,
+      "clean_unique_texts": 1212,
+      "clean_rows": 1221,
+      "calibration_rows": 612,
+      "test_rows": 609,
+      "sources": [
+        "data/fincuge/entity_train.json",
+        "data/fincuge/entity_eval.json"
+      ],
+      "source_sha256": {
+        "entity_train.json": "ae0452edb5994bdfe384c514b4256317deb2dde2173a36f56e1e19a9540733bc",
+        "entity_eval.json": "6467ae8e640b14e9f0e69856908ef6cb143914bd3a0530d833178a739d61c836"
+      }
+    }
+  }
+}

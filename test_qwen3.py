@@ -15,11 +15,12 @@ Qwen3-0.6B 显存可行性实测
 所以脚本最后会把两个数都打出来。
 
 用法：
-    D:\\ai\\env.bat
-    D:\\ai\\venv\\Scripts\\python.exe D:\\ai\\test_qwen3.py
+    python test_qwen3.py
 """
 
 import sys
+
+from runtime_config import ROOT, DEFAULT_MODEL
 sys.stdout.reconfigure(encoding="utf-8")
 
 import gc
@@ -27,7 +28,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import LoraConfig, get_peft_model
 
-MODEL = "D:/ai/models/Qwen3-0.6B"
+MODEL = DEFAULT_MODEL
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
 

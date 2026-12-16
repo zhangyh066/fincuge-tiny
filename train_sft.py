@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Qwen2.5-0.5B-Instruct 指令微调 · 手写训练循环
+Qwen3-0.6B 指令微调 · 手写训练循环
 
 这个脚本故意不用 Trainer。整个训练过程就是这几步，明明白白：
 
@@ -8,9 +8,9 @@ Qwen2.5-0.5B-Instruct 指令微调 · 手写训练循环
 
 看懂这五步，你就知道训练是怎么回事了。剩下的都是围绕它的工程细节。
 
-用法：
-    D:\\ai\\env.bat
-    D:\\ai\\venv\\Scripts\\python.exe D:\\ai\\train_sft.py
+用法（在项目根目录执行）：
+    python train_sft.py --data_path data/fincuge/emotion_train.json \
+        --val_words 积极,消极,中性 --val_metric label --num_samples 0
 
 显存预期：约 2.0–2.5 GB / 4 GB（batch=1, seq=512, 开梯度检查点）
 """
@@ -21,12 +21,14 @@ import time
 import json
 import argparse
 
-sys.stdout.reconfigure(encoding="utf-8")   # Windows 控制台默认 GBK，中文会炸
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
 import torch
 from torch.utils.data import Dataset, DataLoader
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import LoraConfig, get_peft_model
+
+from runtime_config import DEFAULT_MODEL, model_dtype, project_path, resolve_device, resolve_path
 
 try:
     from prompt_util import build_user_text   # 提示词唯一真源
@@ -40,9 +42,13 @@ except ImportError:                            # 从别的目录被调用时兜�
 # ============================================================
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument("--model", default=os.environ.get("QWEN_MODEL") or ("D:/ai/models/Qwen3-0.6B" if os.path.isdir("D:/ai/models/Qwen3-0.6B") else "Qwen/Qwen3-0.6B"))
-    p.add_argument("--data_path", default="D:/ai/data/alpaca_zh_51k.json")
-    p.add_argument("--num_samples", type=int, default=3000)
+    p.add_argument("--model", default=DEFAULT_MODEL)
+    p.add_argument("--data_path", default=project_path("data", "alpaca_zh_51k.json"))
+    p.add_argument("--num_samples", type=int, default=3000, help="0 表示清洗后的全部样本")
+    p.add_argument("--device", default="auto", help="auto / cpu / cuda:0 / mps")
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--exclude_eval", type=lambda x: str(x).lower() not in ("0", "false", "no"),
+                   default=True, help="默认剔除与对应原始评估集正文相同的训练样本")
 
     # ── 下面这几个默认值，对齐的是两家官方模板，不是我拍的 ──
     # 来源：
@@ -63,20 +69,19 @@ def parse_args():
     #   attn = 只挂注意力的 q/k/v/o       → 只能改"看哪里"
     #   all  = 再加 MLP 的 gate/up/down   → 才能改"怎么加工"，事实知识在这
     # 两家官方都是 all（LF 写 lora_target: all，unsloth 显式列了 7 层）。
-    # 0.5B 挂全 7 层后参数量 1.08M → 4.40M（占 0.89%），显存只多 38MB。
+    # Qwen3-0.6B 挂全 7 层后有 5,046,272 个 LoRA 参数，约占基座 0.84%。
     p.add_argument("--lora_target", default="all", choices=["attn", "all"])
     p.add_argument("--lora_r", type=int, default=8)
 
     p.add_argument("--batch_size", type=int, default=1)
     p.add_argument("--grad_accum", type=int, default=8)
     p.add_argument("--max_grad_norm", type=float, default=1.0)
-    p.add_argument("--out", default="D:/ai/out/lora-qwen05")
+    p.add_argument("--out", default=project_path("out", "lora-qwen3"))
     p.add_argument("--log_every", type=int, default=10)
     p.add_argument("--save_every", type=int, default=200)  # 每 N 步存一次 checkpoint（防断电）
     # ── 验证集：训练时判断过拟合的唯一手段 ──
-    # val_ratio 从训练数据里切多少做验证（默认 10%，验证我不能省）；
-    # val_words 是这个任务的标签词（逗号分隔），按标签分层切保证每类都有。
-    # 不传 val_words 就不切分（保持老行为）。
+    # 分类任务必须给 val_words；实体任务使用 --val_metric entity。
+    # 缺少标签词时直接报错，不再切走 10% 后静默跳过验证。
     p.add_argument("--val_ratio", type=float, default=0.10)
     p.add_argument("--val_words", default="")
     p.add_argument("--val_limit", type=int, default=300)  # 每次验证最多跑多少条
@@ -95,8 +100,8 @@ def parse_args():
 
 
 # target_modules 的两套候选。名字都是从模型的 named_modules 里实际打印出来的，
-# Qwen2.5 全系（0.5B / 1.5B / 3B / 7B / 14B / 32B / 72B）层名完全一致，
-# 所以官方针对 4B/7B 写的配置，换到 0.5B 上照样能用。
+# Qwen2.5 / Qwen3 使用相同的 q/k/v/o 与 gate/up/down 模块名。
+# 具体可训练参数仍以 get_peft_model 实际输出为准。
 LORA_TARGETS = {
     "attn": ["q_proj", "k_proj", "v_proj", "o_proj"],
     "all":  ["q_proj", "k_proj", "v_proj", "o_proj",
@@ -107,8 +112,10 @@ LORA_TARGETS = {
 # ============================================================
 # 1. 模型与分词器
 # ============================================================
-def load_model(model_name, lora_target="all", lora_r=8, device="cuda:0", dtype=torch.float16):
-    print(f"[1/5] 加载模型 {model_name}")
+def load_model(model_name, lora_target="all", lora_r=8, device="auto", dtype=None):
+    device = resolve_device(device)
+    dtype = dtype or model_dtype(device)
+    print(f"[1/5] 加载模型 {model_name}，设备 {device}，精度 {dtype}")
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
 
     # ===== 坑 1：Qwen 默认没有 pad_token =====
@@ -120,7 +127,7 @@ def load_model(model_name, lora_target="all", lora_r=8, device="cuda:0", dtype=t
 
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
-        torch_dtype=dtype,              # ===== 坑 2：必须 fp16，不能 bf16 =====
+        dtype=dtype,                    # CUDA 上为 fp16；CPU/MPS 上为 fp32
                                         # GTX 1650 是 Turing 架构，bf16 支持很差，
                                         # 用了会慢到离谱甚至数值错误
         device_map={"": device},
@@ -128,7 +135,7 @@ def load_model(model_name, lora_target="all", lora_r=8, device="cuda:0", dtype=t
     )
 
     # ===== 关键：只训练 LoRA 参数，基座全部冻结 =====
-    # 0.5B 全参微调要 8GB+ 显存，LoRA 只要 2GB。差别就在这。
+    # 0.6B 全参微调需要更多优化器与梯度显存；这里只优化 LoRA 参数。
     #
     # target_modules 用哪套，直接决定"能学到什么"：
     #   attn 只动注意力的 q/k/v/o  -> 学说话风格够，学领域知识不够
@@ -157,6 +164,17 @@ def load_model(model_name, lora_target="all", lora_r=8, device="cuda:0", dtype=t
 # ============================================================
 # 2. 数据
 # ============================================================
+def default_eval_paths(data_path):
+    mapping = {
+        "emotion_train.json": "emotion_eval.json",
+        "emotion_vb_train.json": "emotion_eval.json",
+        "newscat7_train.json": "newscat7_eval.json",
+        "entity_train.json": "entity_eval.json",
+    }
+    name = mapping.get(os.path.basename(data_path))
+    return [project_path("data", "fincuge", name)] if name else []
+
+
 class SFTDataset(Dataset):
     """把 alpaca 格式转成 chat 格式，并且只对「助手回答」算 loss。
 
@@ -165,44 +183,58 @@ class SFTDataset(Dataset):
     """
 
     def __init__(self, tokenizer, num_samples, seq_len, data_path,
-                 val_ratio=0.0, val_words=None):
-        print(f"[2/5] 加载数据 {data_path}，取 {num_samples} 条")
+                 val_ratio=0.0, val_words=None, seed=42, exclude_paths=None):
+        data_path = resolve_path(data_path)
+        print(f"[2/5] 加载数据 {data_path}，样本上限 {num_samples or '全部'}")
         with open(data_path, encoding="utf-8") as f:
-            rows = json.load(f)[:num_samples]
+            rows = json.load(f)
+        original_n = len(rows)
+        excluded_texts = set()
+        for path in exclude_paths or []:
+            with open(resolve_path(path), encoding="utf-8") as f:
+                excluded_texts.update(str(r.get("input", "")).strip() for r in json.load(f))
+        rows = [r for r in rows if str(r.get("input", "")).strip() not in excluded_texts]
+        excluded_n = original_n - len(rows)
+        eligible_n = len(rows)
+        if num_samples > 0:
+            rows = rows[:num_samples]
+        limited_n = len(rows)
+        unique = {}
+        for row in rows:
+            key = tuple(str(row.get(k, "")) for k in ("instruction", "input", "output"))
+            unique.setdefault(key, row)
+        rows = list(unique.values())
+        print(f"      原始 {original_n} 条；排除评估正文 {excluded_n} 条；"
+              f"候选 {eligible_n} 条；按上限取 {limited_n} 条；"
+              f"去重 {limited_n - len(rows)} 条；剩余 {len(rows)} 条")
 
-        # ── 切分训练/验证（分层 + 固定种子，保证可复现）──
         self.val_rows = []
-        self.train_rows = []
-        if val_ratio > 0 and not val_words:
-            # 没有类别标签的任务（如主体抽取）：无法分层，就按固定种子随机切
+        self.train_rows = list(rows)
+        if val_ratio > 0:
+            self.train_rows = []
             import random
-            rng = random.Random(42)
-            rows = list(rows)
-            rng.shuffle(rows)
-            n_val = max(1, int(len(rows) * val_ratio))
-            self.val_rows = rows[:n_val]
-            self.train_rows = rows[n_val:]
-            rows = self.train_rows
-            print(f"      切分（随机）：训练 {len(rows)} 条 / 验证 {len(self.val_rows)} 条")
-        if val_ratio > 0 and val_words:
-            import random
-            rng = random.Random(42)
+            rng = random.Random(seed)
             groups = {}
-            for r in rows:
-                out = str(r.get("output", ""))
-                lab = next((w for w in val_words if w in out), "_other")
-                groups.setdefault(lab, []).append(r)
-            train_rows = []
-            for lab, g in sorted(groups.items()):
-                rng.shuffle(g)
-                n_val = max(1, int(len(g) * val_ratio)) if len(g) > 4 else 0
-                train_rows.extend(g[n_val:])
-                self.val_rows.extend(g[:n_val])
-            rows = train_rows
-            self.train_rows = train_rows
-            print(f"      切分：训练 {len(rows)} 条 / 验证 {len(self.val_rows)} 条"
-                  f"（验证集按类别分层，各类分布 "
-                  f"{ {k: sum(1 for r in self.val_rows if next((w for w in val_words if w in str(r.get('output',''))), None)==k) for k in [x for x in groups if x!='_other']} }）")
+            for row in rows:
+                key = str(row.get("input", "")).strip() or str(row.get("instruction", "")).strip()
+                groups.setdefault(key, []).append(row)
+            grouped = list(groups.values())
+            strata = {}
+            for group in grouped:
+                output = str(group[0].get("output", ""))
+                label = next((w for w in (val_words or []) if w in output), "_other")
+                strata.setdefault(label, []).append(group)
+            for label in sorted(strata):
+                label_groups = strata[label]
+                rng.shuffle(label_groups)
+                n_val = max(1, int(len(label_groups) * val_ratio)) if len(label_groups) > 4 else 0
+                for group in label_groups[:n_val]:
+                    self.val_rows.extend(group)
+                for group in label_groups[n_val:]:
+                    self.train_rows.extend(group)
+            rows = self.train_rows
+            print(f"      按正文分组切分：训练 {len(rows)} 条 / 验证 {len(self.val_rows)} 条；"
+                  f"同一正文不会跨训练与验证")
 
         # 记下每条 item 对应哪一行原始数据 —— 只为了能核对「这条样本被监督的到底是哪段文字」，
         # 不参与训练。没有这个映射，事后想验掩码对不对只能靠猜。
@@ -384,16 +416,14 @@ def extract_entity(text):
     return t.strip().strip('"“”\'').strip()
 
 
-def entity_match(pred, gold):
-    """两段主体文本算不算匹配。
-
-    返回 (严格, 宽松)：严格=去掉空格标点后完全相同；
-    宽松=一方包含另一方（"雅虎" vs "雅虎公司"这种应该算对）。
-    """
-    # 用集合过滤而不是正则，避免引号转义把代码写坏
+def normalize_entity(text):
     drop = set(" \t\n，,。.、\"'“”‘’")
-    norm = lambda x: "".join(ch for ch in str(x) if ch not in drop)
-    a, b = norm(pred), norm(gold)
+    return "".join(ch for ch in str(text or "") if ch not in drop)
+
+
+def entity_match(pred, gold):
+    """返回 (严格, 宽松)：严格为规范化后全等，宽松为互相包含。"""
+    a, b = normalize_entity(pred), normalize_entity(gold)
     if not a or not b:
         return False, False
     return a == b, (a in b or b in a)
@@ -529,21 +559,40 @@ def load_resume_weights(adapter_dir, model):
 # ============================================================
 def main():
     args = parse_args()
+    _vw = [w.strip() for w in args.val_words.split(",") if w.strip()]
+    if not 0 <= args.val_ratio < 1:
+        raise ValueError("--val_ratio 必须满足 0 <= val_ratio < 1")
+    if args.val_ratio > 0 and args.val_metric == "label" and not _vw:
+        raise ValueError("分类验证需要 --val_words（如 积极,消极,中性）；"
+                         "实体任务用 --val_metric entity；明确不验证则设 --val_ratio 0")
+    import random
+    random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
+    device = resolve_device(args.device)
     print("=" * 62)
-    print(f"  device = {torch.cuda.get_device_name(0)}")
-    print(f"  显存   = {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB")
+    print(f"  device = {device}  seed = {args.seed}")
+    if device.startswith("cuda"):
+        print(f"  GPU = {torch.cuda.get_device_name(0)}")
+        print(f"  显存 = {torch.cuda.get_device_properties(0).total_memory / 1024**3:.1f} GB")
     print("=" * 62)
 
-    model, tokenizer = load_model(args.model, args.lora_target, args.lora_r)
+    model, tokenizer = load_model(args.model, args.lora_target, args.lora_r,
+                                  device=device, dtype=model_dtype(device))
     if args.resume:
         load_resume_weights(args.resume, model)
-    _vw = [w.strip() for w in args.val_words.split(",") if w.strip()]
+    exclude_paths = default_eval_paths(args.data_path) if args.exclude_eval else []
     ds = SFTDataset(tokenizer, args.num_samples, args.seq_len, args.data_path,
-                    val_ratio=args.val_ratio, val_words=_vw)
+                    val_ratio=args.val_ratio, val_words=_vw, seed=args.seed,
+                    exclude_paths=exclude_paths)
+    if not len(ds):
+        raise ValueError("清洗与切分后没有可训练样本")
+    generator = torch.Generator().manual_seed(args.seed)
     loader = DataLoader(
         ds, batch_size=args.batch_size, shuffle=True,
         collate_fn=lambda b: collate(b, tokenizer.pad_token_id),
-        num_workers=0,
+        num_workers=0, generator=generator,
     )
 
     # 只把 LoRA 参数交给优化器 —— 这就是 LoRA 省显存的根
@@ -571,9 +620,9 @@ def main():
     print("[4/5] 开始训练\n")
     for epoch in range(args.epochs):
         for i, (ids, labels, mask) in enumerate(loader):
-            ids = ids.cuda(non_blocking=True)
-            labels = labels.cuda(non_blocking=True)
-            mask = mask.cuda(non_blocking=True)
+            ids = ids.to(device, non_blocking=True)
+            labels = labels.to(device, non_blocking=True)
+            mask = mask.to(device, non_blocking=True)
 
             # ---- 前向 ----
             if args.fast_loss:
@@ -617,7 +666,7 @@ def main():
                 if global_step % args.log_every == 0:
                     avg = sum(loss_window) / len(loss_window)
                     loss_window.clear()
-                    used = torch.cuda.max_memory_allocated() / 1024**3
+                    used = (torch.cuda.max_memory_allocated() if device.startswith("cuda") else 0) / 1024**3
                     elapsed = time.time() - t0
                     # ⚠ ETA 必须按「本次实际跑过的步数」算，不能除以 global_step。
                     #   续训时 global_step 从 200 起，elapsed 只统计了新跑的这段，
@@ -681,7 +730,7 @@ def main():
     # 5. 保存
     # ============================================================
     os.makedirs(args.out, exist_ok=True)
-    # 只存 LoRA adapter，不存整个 0.5B 基座。约 5MB，而不是 1GB。
+    # 只存 LoRA adapter，不存整个基座；本项目每个 adapter 约 20MB。
     model.save_pretrained(args.out)
     tokenizer.save_pretrained(args.out)
     with open(os.path.join(args.out, "loss_history.json"), "w", encoding="utf-8") as f:
@@ -699,8 +748,8 @@ def main():
 
     print(f"[5/5] 完成。adapter 存到 {args.out}")
     print(f"      总耗时 {(time.time()-t0)/60:.1f} 分钟，峰值显存 "
-          f"{torch.cuda.max_memory_allocated()/1024**3:.2f} GB")
-    print(f"      下一步：跑 D:\\ai\\infer_compare.py 看微调前后的差别")
+          f"{(torch.cuda.max_memory_allocated() if device.startswith('cuda') else 0)/1024**3:.2f} GB")
+    print("      下一步：运行 infer_compare.py 看微调前后的差别")
 
 
 if __name__ == "__main__":

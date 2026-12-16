@@ -11,6 +11,8 @@
 """
 
 import sys
+
+from runtime_config import ROOT, DEFAULT_MODEL
 import os
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -26,12 +28,12 @@ from peft import PeftModel
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prompt_util import build_user_text
 
-BASE = "D:/ai/models/Qwen3-0.6B"
-ADAPTER = "D:/ai/out/adapter-emotion-16k"
-EVAL_JSON = "D:/ai/data/fincuge/emotion_eval.json"
+BASE = DEFAULT_MODEL
+ADAPTER = f"{ROOT}/out/adapter-emotion-16k"
+EVAL_JSON = f"{ROOT}/data/fincuge/emotion_eval.json"
 
 LABELS = ["积极", "消极", "中性"]
-TOK = {"积极": 99666, "消极": 114217, "中性": 15946}   # 三个标签的首 token
+# 本实验只比较各类别首 token；完整“中性”概率由 eval_verbalizer.py 计算。
 
 # 新指令：在原句后面加三条判据
 CRITERIA = (
@@ -73,6 +75,7 @@ def main():
     print(f"评估 {len(picked)} 条  {Counter(s['gold'] for s in picked).most_common()}\n")
 
     tok = AutoTokenizer.from_pretrained(BASE, trust_remote_code=True)
+    token_ids = {label: tok.encode(label, add_special_tokens=False)[0] for label in LABELS}
     tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(
         BASE, dtype=torch.float16, device_map={"": "cuda:0"}, trust_remote_code=True)
@@ -94,7 +97,7 @@ def main():
                 ids = ids.cuda()
                 logits = model(input_ids=ids).logits[0, -1, :].float()
                 p = torch.softmax(logits, dim=-1)
-                raw3 = {lab: p[TOK[lab]].item() for lab in LABELS}
+                raw3 = {lab: p[token_ids[lab]].item() for lab in LABELS}
                 total = sum(raw3.values())
                 probs = {lab: v / total for lab, v in raw3.items()}
                 best = max(probs, key=probs.get)
