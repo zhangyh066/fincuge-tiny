@@ -3,6 +3,7 @@
 
 样式对齐全项目开头的 assets/results.svg：灰=公开模型，橙=本项目，浅灰网格。
 样式：灰=公开模型，橙=本项目，刻度 0~1，说明文字在固定列。
+公开分数来源：Golden Touchstone 论文 Table 6；公开评估使用 valid，本项目使用去污染子集。
 """
 import os
 
@@ -16,43 +17,43 @@ TEXT, MUTED, GRID, FAINT = "#1f2328", "#57606a", "#eaecef", "#8c959f"
 
 TASKS = {
     "emotion": {
-        "title": "情绪三分类 · FinFE-CN · Weighted-F1",
+        "title": "情绪三分类 · FinFE-CN · Weighted-F1（新结果对照）",
         "rows": [
-            ("Touchstone-GPT", 0.7888, "7B · 金融预训练", GRAY),
-            ("本项目 Qwen3-0.6B", 0.7542, "0.6B · LoRA", ORANGE),
+            ("Touchstone-GPT", 0.7888, "7B · 预训练+微调", GRAY),
+            ("本项目 Qwen3-0.6B", 0.7827885144977715, "0.6B · LoRA", ORANGE),
             ("GPT-4o", 0.6593, "零样本", GRAY),
             ("Qwen2-7B-Instruct", 0.6274, "7B · 零样本", GRAY),
             ("DISC-FinLLM", 0.4177, "13B · 微调", GRAY),
             ("Llama-3-8B-Instruct", 0.3633, "8B · 零样本", GRAY),
             ("CFGPT1-7B", 0.2528, "7B · 继续预训练", GRAY),
         ],
-        "note": "公开结果取自 Golden Touchstone：公开模型为零样本、评估用 test 切片；本项目为微调、评估用 valid 切片。",
+        "note": "公开：Golden Touchstone valid；本项目：448 条去污染复评。",
     },
     "newscat": {
-        "title": "新闻分类 · FinNL-CN · ORMACC（类别数不同，仅供参考）",
+        "title": "新闻分类 · FinNL-CN · 新结果数值对照",
         "rows": [
-            ("Touchstone-GPT", 0.8360, "15 类 · 预训练", GRAY),
-            ("本项目 Qwen3-0.6B", 0.8971, "7 类 · LoRA", ORANGE),
+            ("本项目 Qwen3-0.6B", 0.8894009216589862, "7 类 · 434 条", ORANGE),
+            ("Touchstone-GPT", 0.8360, "15 类 · 公开结果", GRAY),
             ("GPT-4o", 0.3303, "15 类 · 零样本", GRAY),
             ("CFGPT1-7B", 0.0894, "15 类 · 继续预训练", GRAY),
             ("Llama-3-8B-Instruct", 0.0747, "15 类 · 零样本", GRAY),
             ("Qwen2-7B-Instruct", 0.0622, "15 类 · 零样本", GRAY),
             ("DISC-FinLLM", 0.0011, "15 类 · 微调", GRAY),
         ],
-        "note": "本项目为 7 类（长尾合并为其它），公开为 15 类，条形长度不可直接比较。",
+        "note": "公开：Golden Touchstone valid、15 类 ORMACC；本项目：7 类 Accuracy。",
     },
     "entity": {
-        "title": "事件主体抽取 · FinESE-CN · ORMACC",
+        "title": "事件主体抽取 · FinESE-CN · 新结果数值对照",
         "rows": [
-            ("Touchstone-GPT", 0.9074, "7B · 金融预训练", GRAY),
-            ("本项目 Qwen3-0.6B", 0.8610, "0.6B · LoRA", ORANGE),
+            ("本项目 Qwen3-0.6B", 0.9376026272577996, "0.6B · LoRA", ORANGE),
+            ("Touchstone-GPT", 0.9074, "7B · 预训练+微调", GRAY),
             ("GPT-4o", 0.6867, "零样本", GRAY),
             ("DISC-FinLLM", 0.4346, "13B · 微调", GRAY),
             ("CFGPT1-7B", 0.3863, "7B · 继续预训练", GRAY),
             ("Qwen2-7B-Instruct", 0.3678, "7B · 零样本", GRAY),
             ("Llama-3-8B-Instruct", 0.3088, "8B · 零样本", GRAY),
         ],
-        "note": "公开模型为零样本、评估用 test 切片（1,782 条）；本项目为微调、评估用 1,464 条。",
+        "note": "公开：Golden Touchstone valid、ORMACC；本项目：609 条去污染复评、严格匹配。",
     },
 }
 
